@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Our Little Universe — Midnight Edition</title>
+  <title>Our Little Universe — Morning Edition</title>
 
-  <!-- Editorial Typography -->
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
     rel="stylesheet"
   />
 
   <style>
     /* =====================================================================
-       DESIGN TOKENS: OBSIDIAN, IVORY, CHAMPAGNE GOLD & BLUSH ROSE
+       DESIGN TOKENS: SUNRISE IVORY, PEACH, DUSTY ROSE, GOLD & ESPRESSO
        ===================================================================== */
     :root {
-      --bg-obsidian: #09080c;
-      --bg-charcoal: #121017;
-      --bg-elevated: #18141f;
-      --ivory: #f8f2ea;
-      --ivory-soft: rgba(248, 242, 234, 0.78);
-      --ivory-muted: rgba(248, 242, 234, 0.5);
-      --gold: #d9b882;
-      --gold-light: #f0d7a7;
-      --gold-dim: rgba(217, 184, 130, 0.28);
-      --blush: #e6a9b3;
-      --blush-deep: #b86c7c;
-      --border: rgba(217, 184, 130, 0.18);
-      --border-soft: rgba(248, 242, 234, 0.08);
+      --cream: #fdf6ee;
+      --cream-soft: #f9efe4;
+      --peach: #f7d9c4;
+      --peach-warm: #f2c6ac;
+      --dusty-rose: #d48c94;
+      --rose-deep: #b56d77;
+      --gold: #c99d66;
+      --gold-light: #e3c496;
+      --gold-soft: rgba(201, 157, 102, 0.25);
+      --espresso: #2c1e1c;
+      --espresso-soft: rgba(44, 30, 28, 0.78);
+      --espresso-muted: rgba(44, 30, 28, 0.54);
+      --border: rgba(201, 157, 102, 0.28);
+      --border-soft: rgba(44, 30, 28, 0.08);
+      --shadow-soft: 0 24px 64px rgba(138, 92, 68, 0.14);
 
       --font-display: "Playfair Display", Georgia, serif;
       --font-editorial: "Cormorant Garamond", Georgia, serif;
@@ -47,12 +49,12 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--bg-obsidian);
+      background: var(--cream);
     }
 
     body {
-      background: linear-gradient(180deg, var(--bg-obsidian) 0%, #0d0a12 52%, var(--bg-obsidian) 100%);
-      color: var(--ivory);
+      background: linear-gradient(180deg, var(--cream) 0%, #fbf0e4 48%, #f8e9dc 100%);
+      color: var(--espresso);
       font-family: var(--font-ui);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -60,18 +62,19 @@
       line-height: 1.6;
     }
 
-    /* Ambient particle canvas */
-    #ambient-canvas {
+    /* Ambient Canvas: Golden Dust Motes, Soft Sunbeams & Morning Petals */
+    #morning-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.9;
     }
 
-    /* Top subtle editorial masthead */
+    /* =====================================================================
+       EDITORIAL MASTHEAD
+       ===================================================================== */
     .masthead {
       position: fixed;
       top: 0;
@@ -82,9 +85,9 @@
       align-items: center;
       justify-content: space-between;
       padding: 18px clamp(20px, 5vw, 56px);
-      background: linear-gradient(180deg, rgba(9, 8, 12, 0.88) 0%, rgba(9, 8, 12, 0) 100%);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(253, 246, 238, 0.92) 0%, rgba(253, 246, 238, 0) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .brand {
@@ -98,37 +101,39 @@
       font-size: 16px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ivory);
+      color: var(--espresso);
     }
 
     .brand-sub {
       font-size: 10px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--rose-deep);
     }
 
-    .music-btn {
+    .sound-btn {
       display: inline-flex;
       align-items: center;
       gap: 9px;
       padding: 9px 16px;
       border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(18, 16, 23, 0.72);
-      color: var(--ivory);
+      border: 1px solid var(--border);
+      background: rgba(253, 246, 238, 0.78);
+      color: var(--espresso);
       font-family: var(--font-ui);
       font-size: 11px;
+      font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
       backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(138, 92, 68, 0.08);
       transition: all 0.35s var(--ease-luxe);
     }
 
-    .music-btn:hover {
+    .sound-btn:hover {
       border-color: var(--gold);
-      background: rgba(217, 184, 130, 0.12);
+      background: rgba(247, 217, 196, 0.45);
       transform: translateY(-1px);
     }
 
@@ -143,14 +148,14 @@
       display: block;
       width: 2px;
       height: 3px;
-      background: var(--gold-light);
+      background: var(--gold);
       border-radius: 99px;
       transition: height 0.2s ease;
     }
 
-    .music-btn.playing .eq span:nth-child(1) { animation: eq 0.9s ease-in-out infinite 0s; }
-    .music-btn.playing .eq span:nth-child(2) { animation: eq 0.7s ease-in-out infinite 0.18s; }
-    .music-btn.playing .eq span:nth-child(3) { animation: eq 1s ease-in-out infinite 0.32s; }
+    .sound-btn.playing .eq span:nth-child(1) { animation: eq 0.9s ease-in-out infinite 0s; }
+    .sound-btn.playing .eq span:nth-child(2) { animation: eq 0.7s ease-in-out infinite 0.18s; }
+    .sound-btn.playing .eq span:nth-child(3) { animation: eq 1s ease-in-out infinite 0.32s; }
 
     @keyframes eq {
       0%, 100% { height: 3px; opacity: 0.5; }
@@ -162,10 +167,10 @@
       z-index: 2;
     }
 
-    /* Scroll reveal utility */
+    /* Smooth Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(26px);
       transition: opacity 0.9s var(--ease-luxe), transform 0.9s var(--ease-luxe);
     }
 
@@ -175,12 +180,12 @@
     }
 
     /* =====================================================================
-       SECTION 1: SPLIT-SCREEN EDITORIAL HERO
+       SECTION 1: FULL-BLEED SPLIT-SCREEN EDITORIAL HERO
        ===================================================================== */
     .hero {
       min-height: 100dvh;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.02fr 0.98fr;
       align-items: stretch;
       border-bottom: 1px solid var(--border-soft);
     }
@@ -189,8 +194,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(110px, 14vh, 150px) clamp(24px, 6vw, 84px) clamp(60px, 10vh, 96px);
-      position: relative;
+      padding: clamp(112px, 14vh, 152px) clamp(24px, 6vw, 84px) clamp(60px, 10vh, 96px);
     }
 
     .issue-tag {
@@ -201,7 +205,7 @@
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .issue-tag::before {
@@ -214,23 +218,23 @@
     .hero-title {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(40px, 5.2vw, 72px);
-      line-height: 1.08;
+      font-size: clamp(42px, 5.4vw, 74px);
+      line-height: 1.06;
       letter-spacing: -0.015em;
-      color: var(--ivory);
-      margin-bottom: 26px;
+      color: var(--espresso);
+      margin-bottom: 24px;
     }
 
     .hero-title em {
       font-style: italic;
-      color: var(--gold-light);
+      color: var(--rose-deep);
     }
 
     .hero-lead {
       font-family: var(--font-editorial);
-      font-size: clamp(20px, 2.2vw, 25px);
-      line-height: 1.6;
-      color: var(--ivory-soft);
+      font-size: clamp(20px, 2.2vw, 26px);
+      line-height: 1.62;
+      color: var(--espresso-soft);
       max-width: 520px;
       margin-bottom: 40px;
     }
@@ -242,51 +246,50 @@
       gap: 20px;
     }
 
-    .cta-luxe {
+    .cta-sunrise {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 15px 30px;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: linear-gradient(135deg, rgba(217, 184, 130, 0.2), rgba(230, 169, 179, 0.12));
-      color: var(--ivory);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--dusty-rose) 100%);
+      color: #fffaf4;
       font-size: 12px;
-      letter-spacing: 0.2em;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
+      box-shadow: 0 12px 30px rgba(201, 157, 102, 0.28);
       transition: all 0.35s var(--ease-luxe);
     }
 
-    .cta-luxe:hover {
-      background: var(--gold);
-      color: var(--bg-obsidian);
+    .cta-sunrise:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(217, 184, 130, 0.25);
+      box-shadow: 0 16px 38px rgba(181, 109, 119, 0.34);
     }
 
     .hero-meta {
       font-family: var(--font-editorial);
       font-style: italic;
-      font-size: 17px;
-      color: var(--ivory-muted);
+      font-size: 18px;
+      color: var(--espresso-muted);
     }
 
-    /* Full-bleed custom romantic artwork panel */
+    /* Full-bleed custom sunrise illustration */
     .hero-art {
       position: relative;
       min-height: 460px;
       overflow: hidden;
       border-left: 1px solid var(--border-soft);
-      background: radial-gradient(circle at 60% 30%, #24192e 0%, #0d0a14 58%, #07050a 100%);
+      background: linear-gradient(180deg, #fceee2 0%, #f7d9c4 52%, #e9b9b3 100%);
     }
 
     .hero-art svg {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
     }
 
     .art-caption {
@@ -300,28 +303,33 @@
       font-size: 10px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(248, 242, 234, 0.65);
+      color: rgba(253, 246, 238, 0.85);
       pointer-events: none;
     }
 
     /* Gentle SVG animations */
-    .lantern-float-1 { animation: lanternFloat 6.5s ease-in-out infinite; }
-    .lantern-float-2 { animation: lanternFloat 8s ease-in-out infinite -2.2s; }
-    .lantern-float-3 { animation: lanternFloat 7.2s ease-in-out infinite -4.1s; }
-    .moon-glow { animation: moonBreath 5.5s ease-in-out infinite; }
+    .sun-halo { animation: sunBreath 6s ease-in-out infinite; transform-origin: 400px 440px; }
+    .cloud-drift-1 { animation: cloudDrift 16s ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDrift 20s ease-in-out infinite alternate-reverse; }
+    .birds-glide { animation: birdsGlide 10s ease-in-out infinite; }
 
-    @keyframes lanternFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-16px); }
+    @keyframes sunBreath {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.06); opacity: 0.92; }
     }
 
-    @keyframes moonBreath {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-16px); }
+      100% { transform: translateX(18px); }
+    }
+
+    @keyframes birdsGlide {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(18px, -12px); }
     }
 
     /* =====================================================================
-       SECTION 2: "3 MOMENTS TODAY" INTERACTIVE LOOKBOOK
+       SECTION 2: "3 MORNING MOMENTS" INTERACTIVE LOOKBOOK
        ===================================================================== */
     .moments-section {
       padding: clamp(72px, 11vh, 128px) clamp(20px, 5vw, 64px);
@@ -334,7 +342,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 24px;
       align-items: end;
-      padding-bottom: 36px;
+      padding-bottom: 34px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 48px;
     }
@@ -353,14 +361,14 @@
       font-weight: 400;
       font-size: clamp(32px, 4vw, 52px);
       line-height: 1.1;
-      color: var(--ivory);
+      color: var(--espresso);
     }
 
     .section-desc {
       font-family: var(--font-editorial);
       font-size: 20px;
       line-height: 1.55;
-      color: var(--ivory-soft);
+      color: var(--espresso-soft);
       max-width: 460px;
       justify-self: end;
     }
@@ -371,11 +379,12 @@
       gap: 28px;
     }
 
-    /* 3D flip card container */
+    /* 3D Flip Cards */
     .moment-card {
       perspective: 1200px;
-      height: 490px;
+      height: 480px;
       cursor: pointer;
+      outline: none;
     }
 
     .moment-inner {
@@ -395,10 +404,11 @@
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--bg-charcoal);
+      background: #fffaf4;
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
     }
@@ -423,7 +433,7 @@
     .moment-front-body {
       padding: 22px 24px 24px;
       border-top: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, rgba(24, 20, 31, 0.96), rgba(14, 12, 18, 0.98));
+      background: linear-gradient(180deg, #fffaf4 0%, #f9ede1 100%);
     }
 
     .moment-time {
@@ -438,7 +448,7 @@
       font-family: var(--font-display);
       font-size: 23px;
       font-weight: 400;
-      color: var(--ivory);
+      color: var(--espresso);
       margin-bottom: 8px;
     }
 
@@ -446,13 +456,13 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--blush);
+      color: var(--rose-deep);
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* Back face: heartfelt note */
+    /* Card back: heartfelt morning message */
     .moment-back {
       transform: rotateY(180deg);
       padding: 36px 28px;
@@ -460,8 +470,8 @@
       align-items: center;
       text-align: center;
       background:
-        radial-gradient(circle at 50% 0%, rgba(217, 184, 130, 0.14), transparent 62%),
-        linear-gradient(180deg, #17121e 0%, #0d0a12 100%);
+        radial-gradient(circle at 50% 0%, rgba(247, 217, 196, 0.55), transparent 62%),
+        linear-gradient(180deg, #fffaf5 0%, #f6e4d7 100%);
     }
 
     .moment-back-quote {
@@ -469,7 +479,7 @@
       font-style: italic;
       font-size: 23px;
       line-height: 1.62;
-      color: var(--ivory);
+      color: var(--espresso);
       margin: 18px 0 24px;
     }
 
@@ -477,7 +487,7 @@
       width: 44px;
       height: 1px;
       background: var(--gold);
-      opacity: 0.7;
+      opacity: 0.8;
     }
 
     .moment-back-return {
@@ -485,20 +495,20 @@
       font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--rose-deep);
     }
 
     /* =====================================================================
-       SECTION 3: "SECRET NOTE OF THE EDITION" WAX-SEAL ENVELOPE
+       SECTION 3: TACTILE WAX-SEAL ENVELOPE ("A MORNING NOTE FOR YOU")
        ===================================================================== */
     .letter-section {
-      padding: clamp(72px, 11vh, 130px) clamp(20px, 5vw, 48px) clamp(90px, 12vh, 140px);
+      padding: clamp(72px, 11vh, 130px) clamp(20px, 5vw, 48px) clamp(96px, 12vh, 144px);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       border-top: 1px solid var(--border-soft);
-      background: radial-gradient(circle at 50% 50%, rgba(184, 108, 124, 0.08), transparent 64%);
+      background: radial-gradient(circle at 50% 50%, rgba(247, 217, 196, 0.35), transparent 68%);
     }
 
     .envelope-stage {
@@ -515,10 +525,10 @@
       position: relative;
       width: min(100%, 420px);
       height: 256px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #1d1724 0%, #120e18 100%);
-      border: 1px solid rgba(217, 184, 130, 0.32);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      border-radius: 18px;
+      background: linear-gradient(160deg, #fff9f2 0%, #f3dfc9 100%);
+      border: 1px solid rgba(201, 157, 102, 0.45);
+      box-shadow: 0 26px 68px rgba(138, 92, 68, 0.2);
       cursor: pointer;
       transition: transform 0.6s var(--ease-luxe), opacity 0.6s ease;
     }
@@ -533,9 +543,9 @@
       left: 0;
       right: 0;
       height: 55%;
-      background: linear-gradient(180deg, #271f30 0%, #1a1421 100%);
+      background: linear-gradient(180deg, #f6e4d2 0%, #ebd1b8 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid var(--gold-dim);
+      border-bottom: 1px solid rgba(201, 157, 102, 0.35);
       transform-origin: top center;
       transition: transform 0.8s var(--ease-luxe);
       z-index: 3;
@@ -561,16 +571,15 @@
       height: 68px;
       border-radius: 50%;
       z-index: 4;
-      background: radial-gradient(circle at 35% 30%, #e7a0ad, #9e4559 72%, #6d2838 100%);
-      border: 2px solid rgba(240, 215, 167, 0.45);
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 24px rgba(230, 169, 179, 0.35);
+      background: radial-gradient(circle at 35% 30%, #e7b0b8, #c47681 68%, #9b515c 100%);
+      border: 2px solid rgba(253, 246, 238, 0.65);
+      box-shadow: 0 10px 26px rgba(155, 81, 92, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-style: italic;
       font-size: 24px;
-      color: var(--ivory);
+      color: var(--cream);
       transition: transform 0.35s var(--ease-luxe);
     }
 
@@ -586,19 +595,19 @@
       font-size: 10px;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--rose-deep);
     }
 
-    /* Revealed editorial love letter */
+    /* Opened Letter Paper */
     .letter-paper {
       width: 100%;
       padding: clamp(32px, 6vw, 56px) clamp(24px, 6vw, 52px);
-      border-radius: 24px;
-      border: 1px solid rgba(217, 184, 130, 0.32);
+      border-radius: 26px;
+      border: 1px solid rgba(201, 157, 102, 0.4);
       background:
-        radial-gradient(circle at 50% 0%, rgba(217, 184, 130, 0.12), transparent 55%),
-        linear-gradient(180deg, #1a1521 0%, #110d17 100%);
-      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.7);
+        radial-gradient(circle at 50% 0%, rgba(247, 217, 196, 0.42), transparent 55%),
+        linear-gradient(180deg, #fffdf9 0%, #f9ede2 100%);
+      box-shadow: 0 32px 84px rgba(138, 92, 68, 0.18);
       text-align: left;
       opacity: 0;
       transform: translateY(32px) scale(0.96);
@@ -619,7 +628,7 @@
       font-family: var(--font-display);
       font-style: italic;
       font-size: 28px;
-      color: var(--gold-light);
+      color: var(--rose-deep);
       margin-bottom: 22px;
     }
 
@@ -627,7 +636,7 @@
       font-family: var(--font-editorial);
       font-size: clamp(20px, 2.5vw, 23px);
       line-height: 1.75;
-      color: var(--ivory-soft);
+      color: var(--espresso-soft);
       margin-bottom: 18px;
     }
 
@@ -646,13 +655,13 @@
       font-family: var(--font-display);
       font-weight: 400;
       font-size: 22px;
-      color: var(--blush);
+      color: var(--espresso);
     }
 
     .reseal-btn {
       background: transparent;
       border: 1px solid var(--border);
-      color: var(--gold);
+      color: var(--rose-deep);
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 10px;
@@ -663,25 +672,24 @@
     }
 
     .reseal-btn:hover {
-      border-color: var(--gold);
-      background: rgba(217, 184, 130, 0.1);
+      border-color: var(--dusty-rose);
+      background: rgba(212, 140, 148, 0.12);
     }
 
-    /* Footer */
     footer {
       position: relative;
       z-index: 2;
-      padding: 36px 24px 48px;
+      padding: 34px 24px 48px;
       text-align: center;
       border-top: 1px solid var(--border-soft);
       font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ivory-muted);
+      color: var(--espresso-muted);
     }
 
     /* =====================================================================
-       RESPONSIVE LAYOUT
+       RESPONSIVE BREAKPOINTS
        ===================================================================== */
     @media (max-width: 1024px) {
       .hero {
@@ -720,18 +728,18 @@
   </style>
 </head>
 <body>
-  <!-- Floating gold dust, petals & twinkling stars -->
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Subtle floating golden dust motes, soft sunbeams & morning petals -->
+  <canvas id="morning-canvas" aria-hidden="true"></canvas>
 
-  <!-- Minimal editorial masthead -->
+  <!-- Minimal Editorial Masthead -->
   <header class="masthead">
     <div class="brand">
       <span class="brand-title">Our Little Universe</span>
-      <span class="brand-sub">Midnight Edition · For Achal</span>
+      <span class="brand-sub">Morning Edition</span>
     </div>
-    <button id="music-btn" class="music-btn" type="button" aria-label="Toggle soft piano music">
+    <button id="sound-btn" class="sound-btn" type="button" aria-label="Toggle morning harp music">
       <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span id="music-label">Play Music</span>
+      <span id="sound-label">Sound</span>
     </button>
   </header>
 
@@ -739,171 +747,147 @@
     <!-- 1. FULL-BLEED SPLIT-SCREEN EDITORIAL HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="issue-tag">Edition No. 01 · Midnight</span>
+        <span class="issue-tag">Morning Edition · First Light</span>
         <h1 class="hero-title">
-          Every hour with you feels like a <em>favorite song.</em>
+          Good Morning,<br /><em>My Love</em>
         </h1>
         <p class="hero-lead">
-          For Achal — a quiet midnight magazine made just for the two of us, filled with small moments, warm light, and words I never get tired of saying to you.
+          Before the day begins to rush, pause here for a quiet moment. The sunlight is warm, the coffee is waiting, and you are still the very first thought I smile at.
         </p>
         <div class="hero-actions">
-          <a href="#moments" class="cta-luxe">Explore Today's Edition →</a>
-          <span class="hero-meta">Scroll softly, love.</span>
+          <a href="#moments" class="cta-sunrise">Open Today's Moments →</a>
+          <span class="hero-meta">Made softly for you.</span>
         </div>
       </div>
 
-      <!-- Custom Romantic Couple & Starlit Lanterns Artwork (SVG) -->
-      <div class="hero-art" aria-label="Romantic illustration of a couple beneath a crescent moon and floating starlit lanterns">
-        <svg viewBox="0 0 800 920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Custom Inline SVG Sunrise Over Rolling Hills -->
+      <div class="hero-art" aria-label="Romantic illustration of a sunrise over rolling hills with two silhouettes, soft clouds, and rising birds">
+        <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="skyGlow" cx="56%" cy="28%" r="72%">
-              <stop offset="0%" stop-color="#3a2442" />
-              <stop offset="45%" stop-color="#191124" />
-              <stop offset="100%" stop-color="#07050b" />
+            <linearGradient id="dawnSky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f9e6da" />
+              <stop offset="42%" stop-color="#f7d9c4" />
+              <stop offset="76%" stop-color="#eab6b4" />
+              <stop offset="100%" stop-color="#d48c94" />
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.98" />
+              <stop offset="40%" stop-color="#fce0b8" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#f7d9c4" stop-opacity="0" />
             </radialGradient>
-            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f7e3bb" stop-opacity="0.7" />
-              <stop offset="42%" stop-color="#d9b882" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#d9b882" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffe7b5" stop-opacity="0.95" />
-              <stop offset="45%" stop-color="#e59a6a" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#e59a6a" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#1c1426" />
-              <stop offset="100%" stop-color="#07050a" />
+            <linearGradient id="hillFar" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#dca2a4" />
+              <stop offset="100%" stop-color="#c3848b" />
+            </linearGradient>
+            <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b4757c" />
+              <stop offset="100%" stop-color="#875259" />
+            </linearGradient>
+            <linearGradient id="hillNear" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5a393c" />
+              <stop offset="100%" stop-color="#2c1e1c" />
             </linearGradient>
           </defs>
 
-          <rect width="800" height="920" fill="url(#skyGlow)" />
+          <rect width="800" height="900" fill="url(#dawnSky)" />
 
-          <!-- Subtle bokeh circles -->
-          <circle cx="180" cy="240" r="85" fill="#e6a9b3" opacity="0.06" />
-          <circle cx="630" cy="480" r="120" fill="#d9b882" opacity="0.05" />
-          <circle cx="320" cy="600" r="70" fill="#e6a9b3" opacity="0.06" />
+          <!-- Rising Sun & Soft Halo -->
+          <circle class="sun-halo" cx="400" cy="440" r="240" fill="url(#sunGlow)" />
+          <circle cx="400" cy="440" r="88" fill="#fffaf0" opacity="0.96" />
 
-          <!-- Stars -->
-          <g fill="#f8f2ea" opacity="0.85">
-            <circle cx="120" cy="110" r="1.4" />
-            <circle cx="240" cy="80" r="1.1" />
-            <circle cx="390" cy="150" r="1.6" />
-            <circle cx="510" cy="95" r="1.2" />
-            <circle cx="680" cy="140" r="1.5" />
-            <circle cx="720" cy="280" r="1.2" />
-            <circle cx="150" cy="340" r="1.3" />
-            <circle cx="310" cy="290" r="1.0" />
-            <circle cx="600" cy="350" r="1.4" />
-            <circle cx="460" cy="230" r="1.1" />
+          <!-- Soft Drifting Morning Clouds -->
+          <g class="cloud-drift-1" fill="#fff7ee" opacity="0.62">
+            <ellipse cx="170" cy="240" rx="88" ry="22" />
+            <ellipse cx="220" cy="226" rx="54" ry="18" />
+            <ellipse cx="120" cy="232" rx="44" ry="14" />
+          </g>
+          <g class="cloud-drift-2" fill="#fff4e8" opacity="0.52">
+            <ellipse cx="620" cy="300" rx="94" ry="20" />
+            <ellipse cx="575" cy="288" rx="52" ry="16" />
           </g>
 
-          <!-- Crescent Moon & Halo -->
-          <circle class="moon-glow" cx="555" cy="205" r="145" fill="url(#moonHalo)" />
-          <path
-            d="M578 128 A 76 76 0 1 0 622 252 A 60 60 0 1 1 578 128 Z"
-            fill="#f5dfb4"
-            opacity="0.95"
-          />
-
-          <!-- Floating Starlit Lanterns -->
-          <g class="lantern-float-1">
-            <circle cx="215" cy="260" r="52" fill="url(#lanternGlow)" />
-            <rect x="200" y="242" width="30" height="36" rx="10" fill="#ffdf9e" opacity="0.92" />
-            <rect x="207" y="274" width="16" height="4" rx="2" fill="#c98e52" />
-          </g>
-          <g class="lantern-float-2">
-            <circle cx="375" cy="345" r="40" fill="url(#lanternGlow)" />
-            <rect x="364" y="331" width="22" height="28" rx="8" fill="#ffe6b2" opacity="0.88" />
-          </g>
-          <g class="lantern-float-3">
-            <circle cx="640" cy="390" r="46" fill="url(#lanternGlow)" />
-            <rect x="627" y="374" width="26" height="32" rx="9" fill="#ffd995" opacity="0.9" />
-          </g>
-          <g class="lantern-float-1">
-            <circle cx="145" cy="485" r="32" fill="url(#lanternGlow)" />
-            <rect x="136" y="474" width="18" height="22" rx="6" fill="#ffdf9e" opacity="0.78" />
+          <!-- Rising Birds -->
+          <g class="birds-glide" fill="none" stroke="#6c4347" stroke-width="2.2" stroke-linecap="round">
+            <path d="M290 280 Q300 270 310 280 Q320 270 330 280" />
+            <path d="M350 245 Q358 237 366 245 Q374 237 382 245" opacity="0.8" />
+            <path d="M460 220 Q468 213 476 220 Q484 213 492 220" opacity="0.7" />
           </g>
 
-          <!-- Horizon & calm night water -->
-          <rect x="0" y="700" width="800" height="220" fill="url(#waterGrad)" />
-          <ellipse cx="400" cy="726" rx="260" ry="6" fill="#d9b882" opacity="0.16" />
-          <ellipse cx="555" cy="758" rx="110" ry="4" fill="#f5dfb4" opacity="0.2" />
-          <ellipse cx="215" cy="780" rx="54" ry="3" fill="#ffdf9e" opacity="0.16" />
+          <!-- Rolling Hills -->
+          <path d="M0 540 Q220 460 440 530 T800 500 L800 900 L0 900 Z" fill="url(#hillFar)" />
+          <path d="M0 610 Q280 540 520 620 T800 580 L800 900 L0 900 Z" fill="url(#hillMid)" />
+          <path d="M0 695 Q210 640 420 690 T800 660 L800 900 L0 900 Z" fill="url(#hillNear)" />
 
-          <!-- Silhouette of couple standing close on pier -->
-          <g fill="#08060c">
-            <!-- Pier deck -->
-            <rect x="250" y="700" width="300" height="10" rx="4" />
+          <!-- Warm Couple Silhouettes on the Crest -->
+          <g fill="#2c1e1c">
             <!-- Left figure -->
-            <circle cx="374" cy="598" r="20" />
-            <path d="M350 700 L356 632 Q374 614 394 632 L399 700 Z" />
+            <circle cx="384" cy="606" r="19" />
+            <path d="M362 695 L368 638 Q384 622 400 638 L406 695 Z" />
             <!-- Right figure leaning gently -->
-            <circle cx="416" cy="608" r="18.5" />
-            <path d="M394 700 L398 638 Q416 620 436 638 L446 700 Z" />
-            <!-- Joined hands glow -->
-            <circle cx="395" cy="656" r="16" fill="#f5dfb4" opacity="0.18" />
+            <circle cx="422" cy="616" r="17.5" />
+            <path d="M402 695 L406 644 Q422 628 439 644 L447 695 Z" />
+            <!-- Warm light rim between them -->
+            <circle cx="403" cy="656" r="14" fill="#fce4c4" opacity="0.22" />
           </g>
         </svg>
 
         <div class="art-caption">
-          <span>Under the same moon</span>
-          <span>Achal &amp; Me</span>
+          <span>A gentle beginning</span>
+          <span>You &amp; Me</span>
         </div>
       </div>
     </section>
 
-    <!-- 2. "3 MOMENTS TODAY" INTERACTIVE LOOKBOOK -->
+    <!-- 2. INTERACTIVE "3 MORNING MOMENTS" LOOKBOOK -->
     <section class="moments-section" id="moments">
       <div class="section-header reveal">
         <div>
-          <span class="section-kicker">Today's Lookbook · Tap any card</span>
-          <h2 class="section-title">3 Moments Today</h2>
+          <span class="section-kicker">Interactive Lookbook · Tap any card</span>
+          <h2 class="section-title">3 Morning Moments</h2>
         </div>
         <p class="section-desc">
-          Three little scenes from our world — morning, golden hour, and midnight. Tap each frame to turn it over and read the note hidden behind it.
+          Three quiet scenes to begin your day with warmth. Tap any frame to turn it over and reveal the note waiting behind it.
         </p>
       </div>
 
       <div class="moments-grid">
-        <!-- Moment 1: Sunset Promise -->
-        <article class="moment-card reveal" role="button" tabindex="0" aria-label="Sunset Promise card — tap to flip">
+        <!-- Card 1: First Light & Coffee for Two -->
+        <article class="moment-card reveal" role="button" tabindex="0" aria-label="First Light and Coffee for Two — tap to flip">
           <div class="moment-inner">
             <div class="moment-face">
               <div class="moment-front-art">
-                <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="sunsetSky" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#2c1931" />
-                      <stop offset="48%" stop-color="#9e546e" />
-                      <stop offset="82%" stop-color="#e3a08b" />
-                      <stop offset="100%" stop-color="#f5cfa6" />
-                    </linearGradient>
-                    <linearGradient id="sunsetWater" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#c97d7d" />
-                      <stop offset="50%" stop-color="#4e2d42" />
-                      <stop offset="100%" stop-color="#140d18" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="400" height="225" fill="url(#sunsetSky)" />
-                  <circle cx="200" cy="195" r="54" fill="#ffe6bf" opacity="0.92" />
-                  <rect y="220" width="400" height="120" fill="url(#sunsetWater)" />
-                  <ellipse cx="200" cy="238" rx="74" ry="5" fill="#ffe6bf" opacity="0.55" />
-                  <ellipse cx="200" cy="256" rx="48" ry="3.5" fill="#ffe6bf" opacity="0.35" />
-                  <ellipse cx="200" cy="276" rx="28" ry="2.5" fill="#ffe6bf" opacity="0.22" />
+                <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="320" fill="#f7dfd0" />
+                  <circle cx="200" cy="140" r="120" fill="#fff3e4" opacity="0.72" />
+                  <!-- Two coffee cups side by side -->
+                  <g transform="translate(88, 128)">
+                    <ellipse cx="48" cy="112" rx="52" ry="12" fill="#d9b89c" opacity="0.6" />
+                    <path d="M12 46 L84 46 L76 106 Q48 118 20 106 Z" fill="#fffaf4" />
+                    <path d="M82 56 Q104 58 100 76 Q96 86 78 82" fill="none" stroke="#fffaf4" stroke-width="6" />
+                    <ellipse cx="48" cy="46" rx="36" ry="9" fill="#8b5a42" />
+                    <path d="M36 28 Q32 16 38 6" fill="none" stroke="#fffaf4" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+                    <path d="M56 30 Q62 18 56 8" fill="none" stroke="#fffaf4" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+                  </g>
+                  <g transform="translate(212, 134)">
+                    <ellipse cx="48" cy="106" rx="52" ry="12" fill="#d9b89c" opacity="0.6" />
+                    <path d="M12 40 L84 40 L76 100 Q48 112 20 100 Z" fill="#fceee6" />
+                    <path d="M82 50 Q104 52 100 70 Q96 80 78 76" fill="none" stroke="#fceee6" stroke-width="6" />
+                    <ellipse cx="48" cy="40" rx="36" ry="9" fill="#9c664c" />
+                    <path d="M40 22 Q44 10 38 2" fill="none" stroke="#fffaf4" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+                  </g>
                 </svg>
               </div>
               <div class="moment-front-body">
-                <div class="moment-time">01 · Golden Hour</div>
-                <h3 class="moment-heading">Sunset Promise</h3>
+                <div class="moment-time">01 · First Light</div>
+                <h3 class="moment-heading">Coffee for Two</h3>
                 <span class="moment-hint">Tap to read note →</span>
               </div>
             </div>
             <div class="moment-face moment-back">
-              <div class="moment-time">01 · Golden Hour</div>
+              <div class="moment-time">01 · First Light</div>
               <div class="moment-back-rule"></div>
               <p class="moment-back-quote">
-                “I don't just want to watch sunsets with you when we're traveling. I want the quiet ones too — sitting side by side after a long day, grateful we get to come home to each other.”
+                “My favorite mornings are the unhurried ones — two warm cups, soft sunlight on the table, and your sleepy smile turning a simple start into the best part of my day.”
               </p>
               <div class="moment-back-rule"></div>
               <span class="moment-back-return">Tap to flip back ↺</span>
@@ -911,52 +895,36 @@
           </div>
         </article>
 
-        <!-- Moment 2: Starry Night Lanterns -->
-        <article class="moment-card reveal" role="button" tabindex="0" aria-label="Starry Night Lanterns card — tap to flip">
+        <!-- Card 2: Sunlit Window & Petals -->
+        <article class="moment-card reveal" role="button" tabindex="0" aria-label="Sunlit Window and Petals — tap to flip">
           <div class="moment-inner">
             <div class="moment-face">
               <div class="moment-front-art">
-                <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="nightSky2" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#0b0816" />
-                      <stop offset="100%" stop-color="#221736" />
-                    </linearGradient>
-                    <radialGradient id="lanGlow2" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#ffe7b0" stop-opacity="0.95" />
-                      <stop offset="100%" stop-color="#e59a6a" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <rect width="400" height="340" fill="url(#nightSky2)" />
-                  <g fill="#f8f2ea" opacity="0.7">
-                    <circle cx="60" cy="54" r="1.4" />
-                    <circle cx="140" cy="92" r="1" />
-                    <circle cx="290" cy="48" r="1.5" />
-                    <circle cx="345" cy="110" r="1.2" />
-                    <circle cx="88" cy="210" r="1" />
-                    <circle cx="320" cy="260" r="1.3" />
-                  </g>
-                  <g class="lantern-float-1">
-                    <circle cx="145" cy="150" r="56" fill="url(#lanGlow2)" />
-                    <rect x="128" y="130" width="34" height="42" rx="12" fill="#ffe1a3" />
-                  </g>
-                  <g class="lantern-float-2">
-                    <circle cx="255" cy="195" r="52" fill="url(#lanGlow2)" />
-                    <rect x="239" y="177" width="32" height="38" rx="11" fill="#ffd894" />
-                  </g>
+                <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="320" fill="#f5d5c6" />
+                  <!-- Arched window -->
+                  <path d="M90 320 L90 130 A110 110 0 0 1 310 130 L310 320 Z" fill="#fff7ee" />
+                  <line x1="200" y1="20" x2="200" y2="320" stroke="#e4c2aa" stroke-width="6" />
+                  <line x1="90" y1="165" x2="310" y2="165" stroke="#e4c2aa" stroke-width="6" />
+                  <!-- Warm diagonal sunbeam -->
+                  <polygon points="110,80 280,120 390,320 140,320" fill="#fce4b8" opacity="0.4" />
+                  <!-- Drifting dusty rose petals -->
+                  <ellipse cx="145" cy="115" rx="14" ry="8" transform="rotate(-25 145 115)" fill="#d48c94" opacity="0.78" />
+                  <ellipse cx="260" cy="210" rx="16" ry="9" transform="rotate(28 260 210)" fill="#d48c94" opacity="0.7" />
+                  <ellipse cx="178" cy="255" rx="12" ry="7" transform="rotate(-12 178 255)" fill="#c99d66" opacity="0.55" />
                 </svg>
               </div>
               <div class="moment-front-body">
-                <div class="moment-time">02 · Midnight Sky</div>
-                <h3 class="moment-heading">Lanterns for Two</h3>
+                <div class="moment-time">02 · Soft Breeze</div>
+                <h3 class="moment-heading">Sunlit Window &amp; Petals</h3>
                 <span class="moment-hint">Tap to read note →</span>
               </div>
             </div>
             <div class="moment-face moment-back">
-              <div class="moment-time">02 · Midnight Sky</div>
+              <div class="moment-time">02 · Soft Breeze</div>
               <div class="moment-back-rule"></div>
               <p class="moment-back-quote">
-                “If every lantern in the sky carried a wish, mine would still be embarrassingly simple: more laughter, more late-night talks, and a lifetime of choosing you, Achal.”
+                “I hope today feels gentle on your shoulders — like a cool breeze through an open window, golden light on the floor, and a quiet reminder that you are deeply loved.”
               </p>
               <div class="moment-back-rule"></div>
               <span class="moment-back-return">Tap to flip back ↺</span>
@@ -964,46 +932,39 @@
           </div>
         </article>
 
-        <!-- Moment 3: Cozy Morning Coffee & Petals -->
-        <article class="moment-card reveal" role="button" tabindex="0" aria-label="Morning Coffee and Petals card — tap to flip">
+        <!-- Card 3: A Walk Into Today -->
+        <article class="moment-card reveal" role="button" tabindex="0" aria-label="A Walk Into Today — tap to flip">
           <div class="moment-inner">
             <div class="moment-face">
               <div class="moment-front-art">
-                <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="morningBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#281d26" />
-                      <stop offset="100%" stop-color="#140f16" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="400" height="340" fill="url(#morningBg)" />
-                  <circle cx="200" cy="175" r="110" fill="#e6a9b3" opacity="0.08" />
-                  <!-- Saucer -->
-                  <ellipse cx="200" cy="212" rx="88" ry="26" fill="#d9b882" opacity="0.22" />
-                  <ellipse cx="200" cy="206" rx="74" ry="20" fill="#f2e6d8" opacity="0.92" />
-                  <!-- Cup -->
-                  <path d="M148 164 L252 164 L240 206 Q200 218 160 206 Z" fill="#f8f2ea" />
-                  <path d="M250 170 Q276 172 272 190 Q268 202 246 198" fill="none" stroke="#f8f2ea" stroke-width="6" />
-                  <ellipse cx="200" cy="164" rx="52" ry="12" fill="#59352c" />
-                  <!-- Heart foam -->
-                  <path d="M200 170 C190 163 188 156 195 156 C198 156 200 159 200 159 C200 159 202 156 205 156 C212 156 210 163 200 170 Z" fill="#f2dfd0" />
-                  <!-- Soft petals -->
-                  <ellipse cx="96" cy="238" rx="16" ry="9" transform="rotate(-24 96 238)" fill="#e6a9b3" opacity="0.75" />
-                  <ellipse cx="308" cy="132" rx="14" ry="8" transform="rotate(32 308 132)" fill="#e6a9b3" opacity="0.65" />
-                  <ellipse cx="288" cy="248" rx="12" ry="7" transform="rotate(-14 288 248)" fill="#f0d7a7" opacity="0.5" />
+                <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <linearGradient id="walkSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f9e6da" />
+                    <stop offset="100%" stop-color="#e8b3b0" />
+                  </linearGradient>
+                  <rect width="400" height="320" fill="url(#walkSky)" />
+                  <circle cx="200" cy="145" r="56" fill="#fffaf0" opacity="0.92" />
+                  <!-- Soft path winding into horizon -->
+                  <path d="M0 215 Q160 190 400 220 L400 320 L0 320 Z" fill="#c78a8c" />
+                  <path d="M180 210 Q210 250 130 320 L270 320 Q235 250 220 210 Z" fill="#f2d5bf" opacity="0.88" />
+                  <!-- Tiny golden blossoms along path -->
+                  <circle cx="118" cy="278" r="5" fill="#fff4e6" opacity="0.85" />
+                  <circle cx="136" cy="264" r="4" fill="#d48c94" opacity="0.8" />
+                  <circle cx="272" cy="274" r="5" fill="#fff4e6" opacity="0.85" />
+                  <circle cx="290" cy="260" r="4" fill="#c99d66" opacity="0.7" />
                 </svg>
               </div>
               <div class="moment-front-body">
-                <div class="moment-time">03 · Quiet Morning</div>
-                <h3 class="moment-heading">Coffee &amp; Petals</h3>
+                <div class="moment-time">03 · New Hours</div>
+                <h3 class="moment-heading">A Walk Into Today</h3>
                 <span class="moment-hint">Tap to read note →</span>
               </div>
             </div>
             <div class="moment-face moment-back">
-              <div class="moment-time">03 · Quiet Morning</div>
+              <div class="moment-time">03 · New Hours</div>
               <div class="moment-back-rule"></div>
               <p class="moment-back-quote">
-                “My favorite version of the future isn't loud or complicated. It's warm coffee, slow mornings, your sleepy smile, and nowhere else we'd rather be.”
+                “Wherever today takes you, take your time and smile at the little things. No matter how busy the hours get, I'm always cheering for you and walking right beside you.”
               </p>
               <div class="moment-back-rule"></div>
               <span class="moment-back-return">Tap to flip back ↺</span>
@@ -1013,31 +974,31 @@
       </div>
     </section>
 
-    <!-- 3. "SECRET NOTE OF THE EDITION" WAX-SEAL ENVELOPE -->
+    <!-- 3. TACTILE WAX-SEAL ENVELOPE ("A MORNING NOTE FOR YOU") -->
     <section class="letter-section" id="letter">
-      <span class="section-kicker reveal">Secret Note of the Edition</span>
+      <span class="section-kicker reveal">A Morning Note For You</span>
       <h2 class="section-title reveal">Break the Seal</h2>
       <p class="section-desc reveal" style="justify-self:center; margin-top:12px;">
-        A private love letter tucked inside tonight's midnight issue.
+        A soft little letter folded just for the start of your day.
       </p>
 
       <div class="envelope-stage reveal" id="envelope-stage">
         <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open wax-seal envelope">
           <div class="envelope-flap"></div>
-          <div class="wax-seal" aria-hidden="true">A</div>
+          <div class="wax-seal" aria-hidden="true">♡</div>
           <span class="envelope-label">Tap the wax seal to open</span>
         </div>
 
         <article class="letter-paper" id="letter-paper" aria-live="polite">
-          <div class="letter-salutation">My dearest Achal,</div>
+          <div class="letter-salutation">Good morning, my love,</div>
           <p>
-            Somewhere along the way, you stopped being just a part of my days and became the feeling I measure all my happiest moments against.
+            Every sunrise feels a little kinder because I get to share the same day with you. Even before I check the time or start my plans, you're the warmth that wakes up my heart.
           </p>
           <p>
-            I love the softness you bring into my world, the way your laugh turns an ordinary evening into a memory, and how effortlessly you make "forever" sound like the best adventure I'll ever take.
+            I hope you carry a gentle smile today — through every little task, every quiet pause, and every bright surprise waiting around the corner. Don't forget how effortlessly wonderful you are.
           </p>
           <p>
-            No matter what hour it is — morning coffee, golden hour, or midnight like this — my heart always knows where home is. It's right beside you.
+            Take a deep breath, sip something warm, and step into today knowing you are loved more than words on a page could ever hold.
           </p>
           <div class="letter-sign">
             <strong>Always yours ❤️</strong>
@@ -1049,7 +1010,7 @@
   </main>
 
   <footer>
-    Our Little Universe · Midnight Edition · Crafted for Achal
+    Our Little Universe · Morning Edition · Made With Warmth
   </footer>
 
   <script>
@@ -1057,7 +1018,7 @@
       "use strict";
 
       /* ---------------------------------------------------------------
-         1. SCROLL-REVEAL ANIMATIONS
+         1. SMOOTH SCROLL REVEALS
          --------------------------------------------------------------- */
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1072,7 +1033,7 @@
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
       /* ---------------------------------------------------------------
-         2. INTERACTIVE FLIP CARDS ("3 MOMENTS TODAY")
+         2. INTERACTIVE "3 MORNING MOMENTS" FLIP CARDS
          --------------------------------------------------------------- */
       document.querySelectorAll(".moment-card").forEach((card) => {
         const toggle = () => card.classList.toggle("flipped");
@@ -1086,15 +1047,13 @@
       });
 
       /* ---------------------------------------------------------------
-         3. WAX-SEAL ENVELOPE OPEN / RESEAL
+         3. TACTILE WAX-SEAL ENVELOPE OPEN / RESEAL
          --------------------------------------------------------------- */
       const envelopeStage = document.getElementById("envelope-stage");
       const envelope = document.getElementById("envelope");
       const resealBtn = document.getElementById("reseal-btn");
 
-      function openEnvelope() {
-        envelopeStage.classList.add("opened");
-      }
+      const openEnvelope = () => envelopeStage.classList.add("opened");
       envelope.addEventListener("click", openEnvelope);
       envelope.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -1102,17 +1061,16 @@
           openEnvelope();
         }
       });
-      resealBtn.addEventListener("click", () => {
-        envelopeStage.classList.remove("opened");
-      });
+      resealBtn.addEventListener("click", () => envelopeStage.classList.remove("opened"));
 
       /* ---------------------------------------------------------------
-         4. GENTLE PARTICLE CANVAS (Gold Dust, Petals & Stars)
+         4. CANVAS ANIMATION: GOLDEN DUST MOTES, SUNBEAMS & PETALS
          --------------------------------------------------------------- */
-      const canvas = document.getElementById("ambient-canvas");
+      const canvas = document.getElementById("morning-canvas");
       const ctx = canvas.getContext("2d");
       let w = 0, h = 0, dpr = 1;
-      const particles = [];
+      const motes = [];
+      const petals = [];
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1126,53 +1084,92 @@
       }
 
       function initParticles() {
-        particles.length = 0;
-        const count = Math.min(72, Math.floor((w * h) / 18000));
-        for (let i = 0; i < count; i++) {
-          const isPetal = Math.random() < 0.22;
-          particles.push({
+        motes.length = 0;
+        petals.length = 0;
+
+        const moteCount = Math.min(54, Math.floor((w * h) / 22000));
+        for (let i = 0; i < moteCount; i++) {
+          motes.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: isPetal ? 3 + Math.random() * 4 : 0.7 + Math.random() * 1.5,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: isPetal ? 0.25 + Math.random() * 0.38 : -0.1 - Math.random() * 0.22,
+            r: 1 + Math.random() * 2.4,
+            vx: (Math.random() - 0.5) * 0.2,
+            vy: -0.14 - Math.random() * 0.24,
             phase: Math.random() * Math.PI * 2,
-            isPetal,
-            alpha: 0.2 + Math.random() * 0.45
+            alpha: 0.22 + Math.random() * 0.42
+          });
+        }
+
+        const petalCount = w < 640 ? 9 : 16;
+        for (let i = 0; i < petalCount; i++) {
+          petals.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 4 + Math.random() * 5,
+            vx: 0.16 + Math.random() * 0.3,
+            vy: 0.28 + Math.random() * 0.4,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.018,
+            sway: Math.random() * Math.PI * 2,
+            alpha: 0.18 + Math.random() * 0.28
           });
         }
       }
 
-      function animate() {
+      function render(now) {
         ctx.clearRect(0, 0, w, h);
-        for (const p of particles) {
-          p.phase += 0.015;
-          p.x += p.vx + Math.sin(p.phase) * 0.18;
-          p.y += p.vy;
 
-          if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
+        // Soft drifting diagonal sunbeam
+        const beamX = w * 0.18 + Math.sin(now * 0.00018) * (w * 0.06);
+        const beam = ctx.createLinearGradient(beamX, 0, beamX + w * 0.35, h * 0.85);
+        beam.addColorStop(0, "rgba(255, 240, 210, 0.24)");
+        beam.addColorStop(0.55, "rgba(247, 217, 196, 0.08)");
+        beam.addColorStop(1, "rgba(255, 240, 210, 0)");
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(beamX, 0);
+        ctx.lineTo(beamX + w * 0.24, 0);
+        ctx.lineTo(beamX + w * 0.58, h);
+        ctx.lineTo(beamX + w * 0.18, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Warm golden dust motes
+        for (const m of motes) {
+          m.phase += 0.016;
+          m.x += m.vx + Math.sin(m.phase) * 0.18;
+          m.y += m.vy;
+          if (m.y < -16) { m.y = h + 16; m.x = Math.random() * w; }
+          if (m.x < -16) m.x = w + 16;
+          if (m.x > w + 16) m.x = -16;
+
+          const twinkle = 0.55 + 0.45 * Math.sin(m.phase * 1.4);
+          ctx.fillStyle = `rgba(201, 157, 102, ${m.alpha * twinkle})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Drifting morning petals
+        for (const p of petals) {
+          p.sway += 0.015;
+          p.x += p.vx + Math.sin(p.sway) * 0.32;
+          p.y += p.vy;
+          p.rot += p.vRot;
           if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-          if (p.x < -20) p.x = w + 20;
           if (p.x > w + 20) p.x = -20;
 
-          if (p.isPetal) {
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.phase * 0.7);
-            ctx.fillStyle = `rgba(230, 169, 179, ${p.alpha * 0.65})`;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          } else {
-            const twinkle = 0.45 + 0.55 * Math.sin(p.phase * 1.6);
-            ctx.fillStyle = `rgba(240, 215, 167, ${p.alpha * twinkle})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = `rgba(212, 140, 148, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
-        requestAnimationFrame(animate);
+
+        requestAnimationFrame(render);
       }
 
       window.addEventListener("resize", () => {
@@ -1181,20 +1178,20 @@
       });
       resize();
       initParticles();
-      requestAnimationFrame(animate);
+      requestAnimationFrame(render);
 
       /* ---------------------------------------------------------------
-         5. OPTIONAL WEB AUDIO API SOFT PIANO / HARP (No Autoplay)
+         5. OPTIONAL WEB AUDIO API MORNING HARP / MUSIC-BOX ARPEGGIO
          --------------------------------------------------------------- */
-      const musicBtn = document.getElementById("music-btn");
-      const musicLabel = document.getElementById("music-label");
-      let audioCtx = null, masterGain = null, timer = null, playing = false, step = 0;
+      const soundBtn = document.getElementById("sound-btn");
+      const soundLabel = document.getElementById("sound-label");
+      let audioCtx = null, masterGain = null, timer = null, playing = false, noteIdx = 0;
 
-      const notes = [
-        261.63, 329.63, 392.0, 493.88,
-        293.66, 349.23, 440.0, 523.25,
-        220.0, 261.63, 329.63, 392.0,
-        246.94, 293.66, 392.0, 440.0
+      // Bright, warm G-major / Cmaj7 morning harp arpeggio
+      const melody = [
+        261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63,
+        293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 293.66, 329.63,
+        329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 329.63, 293.66
       ];
 
       function initAudio() {
@@ -1202,27 +1199,27 @@
         if (!AC) return;
         audioCtx = new AC();
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.42;
+        masterGain.gain.value = 0.4;
         masterGain.connect(audioCtx.destination);
       }
 
-      function playNote(freq) {
+      function playHarp(freq) {
         if (!audioCtx || audioCtx.state !== "running") return;
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const env = audioCtx.createGain();
-        osc.type = "triangle";
+        osc.type = "sine";
         osc.frequency.setValueAtTime(freq, now);
         env.gain.setValueAtTime(0.0001, now);
-        env.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+        env.gain.exponentialRampToValueAtTime(0.055, now + 0.03);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
         osc.connect(env);
         env.connect(masterGain);
         osc.start(now);
-        osc.stop(now + 2.5);
+        osc.stop(now + 2.3);
       }
 
-      musicBtn.addEventListener("click", () => {
+      soundBtn.addEventListener("click", () => {
         if (!audioCtx) initAudio();
         if (!audioCtx) return;
         if (audioCtx.state === "suspended") audioCtx.resume();
@@ -1230,15 +1227,15 @@
         if (playing) {
           clearInterval(timer);
           playing = false;
-          musicBtn.classList.remove("playing");
-          musicLabel.textContent = "Play Music";
+          soundBtn.classList.remove("playing");
+          soundLabel.textContent = "Sound";
           return;
         }
         playing = true;
-        musicBtn.classList.add("playing");
-        musicLabel.textContent = "Playing";
-        playNote(notes[step++ % notes.length]);
-        timer = setInterval(() => playNote(notes[step++ % notes.length]), 720);
+        soundBtn.classList.add("playing");
+        soundLabel.textContent = "Playing";
+        playHarp(melody[noteIdx++ % melody.length]);
+        timer = setInterval(() => playHarp(melody[noteIdx++ % melody.length]), 600);
       });
     })();
   </script>
