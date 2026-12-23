@@ -1,1242 +1,668 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Our Little Universe — Morning Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT HERE: Change the page title to your names -->
+  <title>Counting Down to Forever — February 15, 2027</title>
 
-  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Inter -->
+  <!-- Google Fonts: Playfair Display (elegant serif) + Poppins (clean sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Theme Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFBF5',
+            cream: '#F9F2E8',
+            blush: '#E8B4BC',
+            rose: '#C97B84',
+            deepRose: '#9E4E5A',
+            champagne: '#C8A97E',
+            goldLight: '#E5CFA8',
+            ink: '#3F3335',
+            muted: '#7A686B',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    /* =====================================================================
-       DESIGN TOKENS: SUNRISE IVORY, PEACH, DUSTY ROSE, GOLD & ESPRESSO
-       ===================================================================== */
-    :root {
-      --cream: #fdf6ee;
-      --cream-soft: #f9efe4;
-      --peach: #f7d9c4;
-      --peach-warm: #f2c6ac;
-      --dusty-rose: #d48c94;
-      --rose-deep: #b56d77;
-      --gold: #c99d66;
-      --gold-light: #e3c496;
-      --gold-soft: rgba(201, 157, 102, 0.25);
-      --espresso: #2c1e1c;
-      --espresso-soft: rgba(44, 30, 28, 0.78);
-      --espresso-muted: rgba(44, 30, 28, 0.54);
-      --border: rgba(201, 157, 102, 0.28);
-      --border-soft: rgba(44, 30, 28, 0.08);
-      --shadow-soft: 0 24px 64px rgba(138, 92, 68, 0.14);
-
-      --font-display: "Playfair Display", Georgia, serif;
-      --font-editorial: "Cormorant Garamond", Georgia, serif;
-      --font-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--cream);
-    }
-
+    /* Base soft romantic background */
     body {
-      background: linear-gradient(180deg, var(--cream) 0%, #fbf0e4 48%, #f8e9dc 100%);
-      color: var(--espresso);
-      font-family: var(--font-ui);
+      background-color: #FFFBF5;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(232, 180, 188, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(200, 169, 126, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(232, 180, 188, 0.18) 0%, transparent 45%);
+      color: #3F3335;
+      font-family: 'Poppins', sans-serif;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      line-height: 1.6;
     }
 
-    /* Ambient Canvas: Golden Dust Motes, Soft Sunbeams & Morning Petals */
-    #morning-canvas {
+    /* Floating petals & hearts layer */
+    #petals-container {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
+      overflow: hidden;
       z-index: 1;
     }
 
-    /* =====================================================================
-       EDITORIAL MASTHEAD
-       ===================================================================== */
-    .masthead {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px clamp(20px, 5vw, 56px);
-      background: linear-gradient(180deg, rgba(253, 246, 238, 0.92) 0%, rgba(253, 246, 238, 0) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+    .floating-item {
+      position: absolute;
+      top: -40px;
+      opacity: 0;
+      animation: fall linear infinite;
+      will-change: transform, opacity;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(110vh) translateX(var(--drift, 40px)) rotate(360deg);
+        opacity: 0;
+      }
     }
 
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 16px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--espresso);
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--rose-deep);
-    }
-
-    .sound-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(253, 246, 238, 0.78);
-      color: var(--espresso);
-      font-family: var(--font-ui);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 24px rgba(138, 92, 68, 0.08);
-      transition: all 0.35s var(--ease-luxe);
-    }
-
-    .sound-btn:hover {
-      border-color: var(--gold);
-      background: rgba(247, 217, 196, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .eq {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-    }
-
-    .eq span {
-      display: block;
-      width: 2px;
-      height: 3px;
-      background: var(--gold);
-      border-radius: 99px;
-      transition: height 0.2s ease;
-    }
-
-    .sound-btn.playing .eq span:nth-child(1) { animation: eq 0.9s ease-in-out infinite 0s; }
-    .sound-btn.playing .eq span:nth-child(2) { animation: eq 0.7s ease-in-out infinite 0.18s; }
-    .sound-btn.playing .eq span:nth-child(3) { animation: eq 1s ease-in-out infinite 0.32s; }
-
-    @keyframes eq {
-      0%, 100% { height: 3px; opacity: 0.5; }
-      50% { height: 11px; opacity: 1; }
-    }
-
-    main {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Smooth Scroll Reveal */
+    /* Subtle fade-in reveal on scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.9s var(--ease-luxe), transform 0.9s var(--ease-luxe);
+      transform: translateY(22px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
-
-    .reveal.in-view {
+    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* =====================================================================
-       SECTION 1: FULL-BLEED SPLIT-SCREEN EDITORIAL HERO
-       ===================================================================== */
-    .hero {
-      min-height: 100dvh;
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      align-items: stretch;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(112px, 14vh, 152px) clamp(24px, 6vw, 84px) clamp(60px, 10vh, 96px);
-    }
-
-    .issue-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 26px;
-    }
-
-    .issue-tag::before {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: var(--gold);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(42px, 5.4vw, 74px);
-      line-height: 1.06;
-      letter-spacing: -0.015em;
-      color: var(--espresso);
-      margin-bottom: 24px;
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--rose-deep);
-    }
-
-    .hero-lead {
-      font-family: var(--font-editorial);
-      font-size: clamp(20px, 2.2vw, 26px);
-      line-height: 1.62;
-      color: var(--espresso-soft);
-      max-width: 520px;
-      margin-bottom: 40px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .cta-sunrise {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 30px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, var(--gold) 0%, var(--dusty-rose) 100%);
-      color: #fffaf4;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(201, 157, 102, 0.28);
-      transition: all 0.35s var(--ease-luxe);
-    }
-
-    .cta-sunrise:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(181, 109, 119, 0.34);
-    }
-
-    .hero-meta {
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 18px;
-      color: var(--espresso-muted);
-    }
-
-    /* Full-bleed custom sunrise illustration */
-    .hero-art {
-      position: relative;
-      min-height: 460px;
-      overflow: hidden;
-      border-left: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, #fceee2 0%, #f7d9c4 52%, #e9b9b3 100%);
-    }
-
-    .hero-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .art-caption {
-      position: absolute;
-      bottom: 24px;
-      left: 28px;
-      right: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(253, 246, 238, 0.85);
-      pointer-events: none;
-    }
-
-    /* Gentle SVG animations */
-    .sun-halo { animation: sunBreath 6s ease-in-out infinite; transform-origin: 400px 440px; }
-    .cloud-drift-1 { animation: cloudDrift 16s ease-in-out infinite alternate; }
-    .cloud-drift-2 { animation: cloudDrift 20s ease-in-out infinite alternate-reverse; }
-    .birds-glide { animation: birdsGlide 10s ease-in-out infinite; }
-
-    @keyframes sunBreath {
-      0%, 100% { transform: scale(1); opacity: 0.65; }
-      50% { transform: scale(1.06); opacity: 0.92; }
-    }
-
-    @keyframes cloudDrift {
-      0% { transform: translateX(-16px); }
-      100% { transform: translateX(18px); }
-    }
-
-    @keyframes birdsGlide {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(18px, -12px); }
-    }
-
-    /* =====================================================================
-       SECTION 2: "3 MORNING MOMENTS" INTERACTIVE LOOKBOOK
-       ===================================================================== */
-    .moments-section {
-      padding: clamp(72px, 11vh, 128px) clamp(20px, 5vw, 64px);
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: end;
-      padding-bottom: 34px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
-    }
-
-    .section-kicker {
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(32px, 4vw, 52px);
-      line-height: 1.1;
-      color: var(--espresso);
-    }
-
-    .section-desc {
-      font-family: var(--font-editorial);
-      font-size: 20px;
-      line-height: 1.55;
-      color: var(--espresso-soft);
-      max-width: 460px;
-      justify-self: end;
-    }
-
-    .moments-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
-    }
-
-    /* 3D Flip Cards */
-    .moment-card {
+    /* 3D Flip Card Styles */
+    .flip-card {
       perspective: 1200px;
-      height: 480px;
       cursor: pointer;
-      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .moment-inner {
+    .flip-card-inner {
       position: relative;
       width: 100%;
       height: 100%;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
-      transition: transform 0.85s var(--ease-luxe);
     }
 
-    .moment-card.flipped .moment-inner {
+    /* Desktop hover flip */
+    @media (hover: hover) and (pointer: fine) {
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+    }
+
+    /* Tap / click toggle flip (works on both mobile and desktop) */
+    .flip-card.is-flipped .flip-card-inner {
       transform: rotateY(180deg);
     }
 
-    .moment-face {
+    .flip-card-front,
+    .flip-card-back {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #fffaf4;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
+      border-radius: 1.5rem;
     }
 
-    .moment-front-art {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .moment-front-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      transition: transform 0.7s var(--ease-luxe);
-    }
-
-    .moment-card:hover .moment-front-art svg {
-      transform: scale(1.04);
-    }
-
-    .moment-front-body {
-      padding: 22px 24px 24px;
-      border-top: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, #fffaf4 0%, #f9ede1 100%);
-    }
-
-    .moment-time {
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .moment-heading {
-      font-family: var(--font-display);
-      font-size: 23px;
-      font-weight: 400;
-      color: var(--espresso);
-      margin-bottom: 8px;
-    }
-
-    .moment-hint {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--rose-deep);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Card back: heartfelt morning message */
-    .moment-back {
+    .flip-card-back {
       transform: rotateY(180deg);
-      padding: 36px 28px;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(247, 217, 196, 0.55), transparent 62%),
-        linear-gradient(180deg, #fffaf5 0%, #f6e4d7 100%);
     }
 
-    .moment-back-quote {
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 23px;
-      line-height: 1.62;
-      color: var(--espresso);
-      margin: 18px 0 24px;
-    }
-
-    .moment-back-rule {
-      width: 44px;
+    /* Soft gold shimmer divider */
+    .gold-divider {
       height: 1px;
-      background: var(--gold);
-      opacity: 0.8;
+      background: linear-gradient(90deg, transparent, #C8A97E, transparent);
     }
 
-    .moment-back-return {
-      margin-top: 22px;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--rose-deep);
+    /* Gentle pulse on countdown seconds */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
-
-    /* =====================================================================
-       SECTION 3: TACTILE WAX-SEAL ENVELOPE ("A MORNING NOTE FOR YOU")
-       ===================================================================== */
-    .letter-section {
-      padding: clamp(72px, 11vh, 130px) clamp(20px, 5vw, 48px) clamp(96px, 12vh, 144px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      border-top: 1px solid var(--border-soft);
-      background: radial-gradient(circle at 50% 50%, rgba(247, 217, 196, 0.35), transparent 68%);
-    }
-
-    .envelope-stage {
-      margin-top: 44px;
-      width: 100%;
-      max-width: 680px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .envelope {
-      position: relative;
-      width: min(100%, 420px);
-      height: 256px;
-      border-radius: 18px;
-      background: linear-gradient(160deg, #fff9f2 0%, #f3dfc9 100%);
-      border: 1px solid rgba(201, 157, 102, 0.45);
-      box-shadow: 0 26px 68px rgba(138, 92, 68, 0.2);
-      cursor: pointer;
-      transition: transform 0.6s var(--ease-luxe), opacity 0.6s ease;
-    }
-
-    .envelope:hover {
-      transform: translateY(-6px);
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 55%;
-      background: linear-gradient(180deg, #f6e4d2 0%, #ebd1b8 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(201, 157, 102, 0.35);
-      transform-origin: top center;
-      transition: transform 0.8s var(--ease-luxe);
-      z-index: 3;
-    }
-
-    .envelope-stage.opened .envelope-flap {
-      transform: rotateX(180deg);
-    }
-
-    .envelope-stage.opened .envelope {
-      opacity: 0;
-      transform: scale(0.92) translateY(20px);
-      pointer-events: none;
-      position: absolute;
-    }
-
-    .wax-seal {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      z-index: 4;
-      background: radial-gradient(circle at 35% 30%, #e7b0b8, #c47681 68%, #9b515c 100%);
-      border: 2px solid rgba(253, 246, 238, 0.65);
-      box-shadow: 0 10px 26px rgba(155, 81, 92, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 24px;
-      color: var(--cream);
-      transition: transform 0.35s var(--ease-luxe);
-    }
-
-    .envelope:hover .wax-seal {
-      transform: translate(-50%, -50%) scale(1.08);
-    }
-
-    .envelope-label {
-      position: absolute;
-      bottom: 24px;
-      left: 0;
-      right: 0;
-      font-size: 10px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--rose-deep);
-    }
-
-    /* Opened Letter Paper */
-    .letter-paper {
-      width: 100%;
-      padding: clamp(32px, 6vw, 56px) clamp(24px, 6vw, 52px);
-      border-radius: 26px;
-      border: 1px solid rgba(201, 157, 102, 0.4);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(247, 217, 196, 0.42), transparent 55%),
-        linear-gradient(180deg, #fffdf9 0%, #f9ede2 100%);
-      box-shadow: 0 32px 84px rgba(138, 92, 68, 0.18);
-      text-align: left;
-      opacity: 0;
-      transform: translateY(32px) scale(0.96);
-      max-height: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transition: all 0.9s var(--ease-luxe);
-    }
-
-    .envelope-stage.opened .letter-paper {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      max-height: 1200px;
-      pointer-events: auto;
-    }
-
-    .letter-salutation {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 28px;
-      color: var(--rose-deep);
-      margin-bottom: 22px;
-    }
-
-    .letter-paper p {
-      font-family: var(--font-editorial);
-      font-size: clamp(20px, 2.5vw, 23px);
-      line-height: 1.75;
-      color: var(--espresso-soft);
-      margin-bottom: 18px;
-    }
-
-    .letter-sign {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .letter-sign strong {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 22px;
-      color: var(--espresso);
-    }
-
-    .reseal-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--rose-deep);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .reseal-btn:hover {
-      border-color: var(--dusty-rose);
-      background: rgba(212, 140, 148, 0.12);
-    }
-
-    footer {
-      position: relative;
-      z-index: 2;
-      padding: 34px 24px 48px;
-      text-align: center;
-      border-top: 1px solid var(--border-soft);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--espresso-muted);
-    }
-
-    /* =====================================================================
-       RESPONSIVE BREAKPOINTS
-       ===================================================================== */
-    @media (max-width: 1024px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .hero-art {
-        border-left: none;
-        border-top: 1px solid var(--border-soft);
-        min-height: 400px;
-      }
-      .section-header {
-        grid-template-columns: 1fr;
-      }
-      .section-desc {
-        justify-self: start;
-      }
-      .moments-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .moments-grid {
-        grid-template-columns: 1fr;
-      }
-      .moment-card {
-        height: 440px;
-      }
-      .masthead {
-        padding: 14px 18px;
-      }
-      .brand-title {
-        font-size: 14px;
-      }
+    .pulse-tick {
+      animation: softPulse 1s ease-in-out infinite;
     }
   </style>
 </head>
-<body>
-  <!-- Subtle floating golden dust motes, soft sunbeams & morning petals -->
-  <canvas id="morning-canvas" aria-hidden="true"></canvas>
+<body class="antialiased selection:bg-blush/40 selection:text-ink">
 
-  <!-- Minimal Editorial Masthead -->
-  <header class="masthead">
-    <div class="brand">
-      <span class="brand-title">Our Little Universe</span>
-      <span class="brand-sub">Morning Edition</span>
-    </div>
-    <button id="sound-btn" class="sound-btn" type="button" aria-label="Toggle morning harp music">
-      <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span id="sound-label">Sound</span>
-    </button>
-  </header>
+  <!-- Ambient floating petals / hearts -->
+  <div id="petals-container" aria-hidden="true"></div>
 
-  <main>
-    <!-- 1. FULL-BLEED SPLIT-SCREEN EDITORIAL HERO -->
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="issue-tag">Morning Edition · First Light</span>
-        <h1 class="hero-title">
-          Good Morning,<br /><em>My Love</em>
+  <!-- Main Content Wrapper (above floating layer) -->
+  <div class="relative z-10">
+
+    <!-- ==================== HEADER / MINI NAV ==================== -->
+    <header class="w-full px-5 pt-6 pb-2 flex items-center justify-center">
+      <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/75 backdrop-blur-md border border-champagne/30 shadow-sm">
+        <span class="text-rose text-sm">❤</span>
+        <!-- EDIT HERE: Add your names / monogram -->
+        <span class="font-serif text-sm tracking-widest uppercase text-deepRose">
+          [Your Name] &amp; [Her Name]
+        </span>
+        <span class="text-rose text-sm">❤</span>
+      </div>
+    </header>
+
+    <!-- ==================== HERO & LIVE COUNTDOWN ==================== -->
+    <section class="min-h-[90vh] flex flex-col items-center justify-center px-5 py-12 text-center">
+      <div class="max-w-4xl mx-auto">
+        <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-champagne font-medium mb-4">
+          Save The Date • February 15, 2027
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-ink leading-tight mb-5">
+          Forever Begins <br class="hidden sm:inline" />
+          <span class="italic text-deepRose">Very Soon</span>
         </h1>
-        <p class="hero-lead">
-          Before the day begins to rush, pause here for a quiet moment. The sunlight is warm, the coffee is waiting, and you are still the very first thought I smile at.
+
+        <p class="max-w-xl mx-auto text-sm sm:text-base text-muted leading-relaxed mb-10">
+          <!-- EDIT HERE: Optional wedding venue or short subtitle -->
+          Every sunrise brings me one step closer to holding your hand as my wife at
+          <span class="text-ink font-medium">[Your Wedding Venue]</span>.
         </p>
-        <div class="hero-actions">
-          <a href="#moments" class="cta-sunrise">Open Today's Moments →</a>
-          <span class="hero-meta">Made softly for you.</span>
+
+        <!-- Live Countdown Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 max-w-3xl mx-auto mb-8">
+          <!-- Days -->
+          <div class="rounded-3xl bg-white/85 backdrop-blur-md border border-champagne/35 shadow-[0_12px_35px_-15px_rgba(158,78,90,0.2)] px-4 py-6 sm:py-8">
+            <div id="cd-days" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-deepRose leading-none mb-2">
+              54
+            </div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-muted">Days</div>
+          </div>
+
+          <!-- Hours -->
+          <div class="rounded-3xl bg-white/85 backdrop-blur-md border border-champagne/35 shadow-[0_12px_35px_-15px_rgba(158,78,90,0.2)] px-4 py-6 sm:py-8">
+            <div id="cd-hours" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-deepRose leading-none mb-2">
+              00
+            </div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-muted">Hours</div>
+          </div>
+
+          <!-- Minutes -->
+          <div class="rounded-3xl bg-white/85 backdrop-blur-md border border-champagne/35 shadow-[0_12px_35px_-15px_rgba(158,78,90,0.2)] px-4 py-6 sm:py-8">
+            <div id="cd-minutes" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-deepRose leading-none mb-2">
+              00
+            </div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-muted">Minutes</div>
+          </div>
+
+          <!-- Seconds -->
+          <div class="rounded-3xl bg-white/85 backdrop-blur-md border border-blush/50 shadow-[0_12px_35px_-15px_rgba(158,78,90,0.25)] px-4 py-6 sm:py-8">
+            <div id="cd-seconds" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-rose leading-none mb-2 pulse-tick">
+              00
+            </div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-muted">Seconds</div>
+          </div>
         </div>
+
+        <!-- Status message (auto-updates when the wedding day arrives) -->
+        <p id="cd-status" class="text-xs sm:text-sm italic font-serif text-champagne tracking-wide mb-10">
+          Counting down every heartbeat until our big day.
+        </p>
+
+        <!-- Scroll CTA -->
+        <a
+          href="#love-note"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-deepRose text-ivory text-sm font-medium shadow-md shadow-deepRose/20 hover:bg-rose transition-colors duration-300"
+        >
+          Read My Note For You
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
       </div>
+    </section>
 
-      <!-- Custom Inline SVG Sunrise Over Rolling Hills -->
-      <div class="hero-art" aria-label="Romantic illustration of a sunrise over rolling hills with two silhouettes, soft clouds, and rising birds">
-        <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="dawnSky" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#f9e6da" />
-              <stop offset="42%" stop-color="#f7d9c4" />
-              <stop offset="76%" stop-color="#eab6b4" />
-              <stop offset="100%" stop-color="#d48c94" />
-            </linearGradient>
-            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.98" />
-              <stop offset="40%" stop-color="#fce0b8" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#f7d9c4" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="hillFar" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#dca2a4" />
-              <stop offset="100%" stop-color="#c3848b" />
-            </linearGradient>
-            <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#b4757c" />
-              <stop offset="100%" stop-color="#875259" />
-            </linearGradient>
-            <linearGradient id="hillNear" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#5a393c" />
-              <stop offset="100%" stop-color="#2c1e1c" />
-            </linearGradient>
-          </defs>
+    <div class="gold-divider max-w-2xl mx-auto my-2"></div>
 
-          <rect width="800" height="900" fill="url(#dawnSky)" />
+    <!-- ==================== LOVE MESSAGE SECTION ==================== -->
+    <section id="love-note" class="px-5 py-20 sm:py-24">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="relative rounded-[2rem] bg-white/90 backdrop-blur-md border border-champagne/35 shadow-[0_20px_50px_-20px_rgba(158,78,90,0.18)] p-7 sm:p-12 md:p-14 text-center">
+          <!-- Decorative top badge -->
+          <div class="w-12 h-12 mx-auto -mt-14 sm:-mt-16 mb-6 rounded-full bg-ivory border border-champagne/40 shadow-sm flex items-center justify-center text-rose">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
 
-          <!-- Rising Sun & Soft Halo -->
-          <circle class="sun-halo" cx="400" cy="440" r="240" fill="url(#sunGlow)" />
-          <circle cx="400" cy="440" r="88" fill="#fffaf0" opacity="0.96" />
+          <p class="uppercase tracking-[0.24em] text-[11px] sm:text-xs text-champagne font-medium mb-3">
+            A Little Letter
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink font-medium mb-7">
+            To My Future Wife
+          </h2>
 
-          <!-- Soft Drifting Morning Clouds -->
-          <g class="cloud-drift-1" fill="#fff7ee" opacity="0.62">
-            <ellipse cx="170" cy="240" rx="88" ry="22" />
-            <ellipse cx="220" cy="226" rx="54" ry="18" />
-            <ellipse cx="120" cy="232" rx="44" ry="14" />
-          </g>
-          <g class="cloud-drift-2" fill="#fff4e8" opacity="0.52">
-            <ellipse cx="620" cy="300" rx="94" ry="20" />
-            <ellipse cx="575" cy="288" rx="52" ry="16" />
-          </g>
+          <!-- EDIT HERE: Personalize your love letter to your bride-to-be -->
+          <div class="space-y-5 text-sm sm:text-base text-muted leading-relaxed sm:leading-loose text-left sm:text-center max-w-2xl mx-auto">
+            <p>
+              My love, in just a few short weeks, I get to stand in front of everyone we adore
+              and call you mine for the rest of my life. Every day leading up to February 15
+              feels like magic because I know it is leading me straight to you.
+            </p>
+            <p>
+              Thank you for filling my ordinary days with laughter, calm, and the kind of warmth
+              I never knew existed. You are my safe place, my favorite adventure, and the
+              sweetest part of every dream I have for our future.
+            </p>
+            <p class="font-serif italic text-deepRose text-base sm:text-lg pt-2">
+              “I cannot wait to marry you, to build a home with you, and to love you a little
+              more with every single sunrise.”
+            </p>
+          </div>
 
-          <!-- Rising Birds -->
-          <g class="birds-glide" fill="none" stroke="#6c4347" stroke-width="2.2" stroke-linecap="round">
-            <path d="M290 280 Q300 270 310 280 Q320 270 330 280" />
-            <path d="M350 245 Q358 237 366 245 Q374 237 382 245" opacity="0.8" />
-            <path d="M460 220 Q468 213 476 220 Q484 213 492 220" opacity="0.7" />
-          </g>
-
-          <!-- Rolling Hills -->
-          <path d="M0 540 Q220 460 440 530 T800 500 L800 900 L0 900 Z" fill="url(#hillFar)" />
-          <path d="M0 610 Q280 540 520 620 T800 580 L800 900 L0 900 Z" fill="url(#hillMid)" />
-          <path d="M0 695 Q210 640 420 690 T800 660 L800 900 L0 900 Z" fill="url(#hillNear)" />
-
-          <!-- Warm Couple Silhouettes on the Crest -->
-          <g fill="#2c1e1c">
-            <!-- Left figure -->
-            <circle cx="384" cy="606" r="19" />
-            <path d="M362 695 L368 638 Q384 622 400 638 L406 695 Z" />
-            <!-- Right figure leaning gently -->
-            <circle cx="422" cy="616" r="17.5" />
-            <path d="M402 695 L406 644 Q422 628 439 644 L447 695 Z" />
-            <!-- Warm light rim between them -->
-            <circle cx="403" cy="656" r="14" fill="#fce4c4" opacity="0.22" />
-          </g>
-        </svg>
-
-        <div class="art-caption">
-          <span>A gentle beginning</span>
-          <span>You &amp; Me</span>
+          <div class="mt-8 pt-6 border-t border-champagne/25">
+            <p class="font-serif text-lg text-ink">Always yours,</p>
+            <!-- EDIT HERE: Your name -->
+            <p class="text-sm text-champagne tracking-widest uppercase mt-1">[Your Name]</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. INTERACTIVE "3 MORNING MOMENTS" LOOKBOOK -->
-    <section class="moments-section" id="moments">
-      <div class="section-header reveal">
-        <div>
-          <span class="section-kicker">Interactive Lookbook · Tap any card</span>
-          <h2 class="section-title">3 Morning Moments</h2>
+    <!-- ==================== OPTIONAL PHOTO SPOTLIGHT (EASY TO DROP IN) ==================== -->
+    <!--
+      EDIT HERE: Uncomment this section whenever you want to add your favorite couple photo!
+      Replace the src URL with your photo link or local image filename (e.g., src="us.jpg").
+
+    <section class="px-5 pb-16">
+      <div class="max-w-md mx-auto reveal text-center">
+        <div class="p-3 rounded-[2rem] bg-white border border-champagne/40 shadow-lg">
+          <img
+            src="https://placehold.co/800x1000/F9F2E8/9E4E5A?text=Our+Photo+Here"
+            alt="Us together"
+            class="w-full h-auto rounded-[1.5rem] object-cover"
+          />
+          <p class="font-serif italic text-sm text-muted mt-3 mb-1">My favorite view in the world</p>
         </div>
-        <p class="section-desc">
-          Three quiet scenes to begin your day with warmth. Tap any frame to turn it over and reveal the note waiting behind it.
-        </p>
       </div>
+    </section>
+    -->
 
-      <div class="moments-grid">
-        <!-- Card 1: First Light & Coffee for Two -->
-        <article class="moment-card reveal" role="button" tabindex="0" aria-label="First Light and Coffee for Two — tap to flip">
-          <div class="moment-inner">
-            <div class="moment-face">
-              <div class="moment-front-art">
-                <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="400" height="320" fill="#f7dfd0" />
-                  <circle cx="200" cy="140" r="120" fill="#fff3e4" opacity="0.72" />
-                  <!-- Two coffee cups side by side -->
-                  <g transform="translate(88, 128)">
-                    <ellipse cx="48" cy="112" rx="52" ry="12" fill="#d9b89c" opacity="0.6" />
-                    <path d="M12 46 L84 46 L76 106 Q48 118 20 106 Z" fill="#fffaf4" />
-                    <path d="M82 56 Q104 58 100 76 Q96 86 78 82" fill="none" stroke="#fffaf4" stroke-width="6" />
-                    <ellipse cx="48" cy="46" rx="36" ry="9" fill="#8b5a42" />
-                    <path d="M36 28 Q32 16 38 6" fill="none" stroke="#fffaf4" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-                    <path d="M56 30 Q62 18 56 8" fill="none" stroke="#fffaf4" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-                  </g>
-                  <g transform="translate(212, 134)">
-                    <ellipse cx="48" cy="106" rx="52" ry="12" fill="#d9b89c" opacity="0.6" />
-                    <path d="M12 40 L84 40 L76 100 Q48 112 20 100 Z" fill="#fceee6" />
-                    <path d="M82 50 Q104 52 100 70 Q96 80 78 76" fill="none" stroke="#fceee6" stroke-width="6" />
-                    <ellipse cx="48" cy="40" rx="36" ry="9" fill="#9c664c" />
-                    <path d="M40 22 Q44 10 38 2" fill="none" stroke="#fffaf4" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-                  </g>
-                </svg>
+    <!-- ==================== 6 INTERACTIVE 3D FLIP CARDS ==================== -->
+    <section id="flip-cards" class="px-5 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="uppercase tracking-[0.24em] text-[11px] sm:text-xs text-champagne font-medium mb-3">
+            Little Notes For You
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink font-medium mb-3">
+            Six Pieces of My Heart
+          </h2>
+          <p class="text-xs sm:text-sm text-muted">
+            Hover on desktop or tap any card on your phone to reveal a secret note.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+
+          <!-- Card 1 -->
+          <div class="flip-card h-64 sm:h-72" tabindex="0" role="button" aria-label="Flip card: Why I Love You">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front bg-white/90 border border-champagne/35 shadow-[0_14px_32px_-18px_rgba(158,78,90,0.22)] flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs tracking-[0.2em] uppercase text-champagne mb-4">01</span>
+                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-rose mb-4">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink">Why I Love You</h3>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-rose/80">Tap to open</span>
               </div>
-              <div class="moment-front-body">
-                <div class="moment-time">01 · First Light</div>
-                <h3 class="moment-heading">Coffee for Two</h3>
-                <span class="moment-hint">Tap to read note →</span>
+              <!-- Back -->
+              <div class="flip-card-back bg-gradient-to-br from-deepRose to-rose text-ivory shadow-lg flex flex-col items-center justify-center p-7 text-center">
+                <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                  <!-- EDIT HERE -->
+                  “Because your laugh turns my hardest days into my favorite ones, and your kindness makes the whole world feel softer.”
+                </p>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-ivory/75">Card 01</span>
               </div>
-            </div>
-            <div class="moment-face moment-back">
-              <div class="moment-time">01 · First Light</div>
-              <div class="moment-back-rule"></div>
-              <p class="moment-back-quote">
-                “My favorite mornings are the unhurried ones — two warm cups, soft sunlight on the table, and your sleepy smile turning a simple start into the best part of my day.”
-              </p>
-              <div class="moment-back-rule"></div>
-              <span class="moment-back-return">Tap to flip back ↺</span>
             </div>
           </div>
-        </article>
 
-        <!-- Card 2: Sunlit Window & Petals -->
-        <article class="moment-card reveal" role="button" tabindex="0" aria-label="Sunlit Window and Petals — tap to flip">
-          <div class="moment-inner">
-            <div class="moment-face">
-              <div class="moment-front-art">
-                <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="400" height="320" fill="#f5d5c6" />
-                  <!-- Arched window -->
-                  <path d="M90 320 L90 130 A110 110 0 0 1 310 130 L310 320 Z" fill="#fff7ee" />
-                  <line x1="200" y1="20" x2="200" y2="320" stroke="#e4c2aa" stroke-width="6" />
-                  <line x1="90" y1="165" x2="310" y2="165" stroke="#e4c2aa" stroke-width="6" />
-                  <!-- Warm diagonal sunbeam -->
-                  <polygon points="110,80 280,120 390,320 140,320" fill="#fce4b8" opacity="0.4" />
-                  <!-- Drifting dusty rose petals -->
-                  <ellipse cx="145" cy="115" rx="14" ry="8" transform="rotate(-25 145 115)" fill="#d48c94" opacity="0.78" />
-                  <ellipse cx="260" cy="210" rx="16" ry="9" transform="rotate(28 260 210)" fill="#d48c94" opacity="0.7" />
-                  <ellipse cx="178" cy="255" rx="12" ry="7" transform="rotate(-12 178 255)" fill="#c99d66" opacity="0.55" />
-                </svg>
+          <!-- Card 2 -->
+          <div class="flip-card h-64 sm:h-72" tabindex="0" role="button" aria-label="Flip card: My Promise">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front bg-white/90 border border-champagne/35 shadow-[0_14px_32px_-18px_rgba(158,78,90,0.22)] flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs tracking-[0.2em] uppercase text-champagne mb-4">02</span>
+                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-champagne mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 15.24l-4.8 2.52.92-5.34L4.24 8.64l5.36-.78L12 3z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink">My Promise</h3>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-rose/80">Tap to open</span>
               </div>
-              <div class="moment-front-body">
-                <div class="moment-time">02 · Soft Breeze</div>
-                <h3 class="moment-heading">Sunlit Window &amp; Petals</h3>
-                <span class="moment-hint">Tap to read note →</span>
+              <!-- Back -->
+              <div class="flip-card-back bg-gradient-to-br from-[#C8A97E] to-[#A88659] text-ivory shadow-lg flex flex-col items-center justify-center p-7 text-center">
+                <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                  <!-- EDIT HERE -->
+                  “I promise to listen with patience, cheer loudest for your dreams, hold your hand through every storm, and never stop dating you.”
+                </p>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-ivory/80">Card 02</span>
               </div>
-            </div>
-            <div class="moment-face moment-back">
-              <div class="moment-time">02 · Soft Breeze</div>
-              <div class="moment-back-rule"></div>
-              <p class="moment-back-quote">
-                “I hope today feels gentle on your shoulders — like a cool breeze through an open window, golden light on the floor, and a quiet reminder that you are deeply loved.”
-              </p>
-              <div class="moment-back-rule"></div>
-              <span class="moment-back-return">Tap to flip back ↺</span>
             </div>
           </div>
-        </article>
 
-        <!-- Card 3: A Walk Into Today -->
-        <article class="moment-card reveal" role="button" tabindex="0" aria-label="A Walk Into Today — tap to flip">
-          <div class="moment-inner">
-            <div class="moment-face">
-              <div class="moment-front-art">
-                <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <linearGradient id="walkSky" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#f9e6da" />
-                    <stop offset="100%" stop-color="#e8b3b0" />
-                  </linearGradient>
-                  <rect width="400" height="320" fill="url(#walkSky)" />
-                  <circle cx="200" cy="145" r="56" fill="#fffaf0" opacity="0.92" />
-                  <!-- Soft path winding into horizon -->
-                  <path d="M0 215 Q160 190 400 220 L400 320 L0 320 Z" fill="#c78a8c" />
-                  <path d="M180 210 Q210 250 130 320 L270 320 Q235 250 220 210 Z" fill="#f2d5bf" opacity="0.88" />
-                  <!-- Tiny golden blossoms along path -->
-                  <circle cx="118" cy="278" r="5" fill="#fff4e6" opacity="0.85" />
-                  <circle cx="136" cy="264" r="4" fill="#d48c94" opacity="0.8" />
-                  <circle cx="272" cy="274" r="5" fill="#fff4e6" opacity="0.85" />
-                  <circle cx="290" cy="260" r="4" fill="#c99d66" opacity="0.7" />
-                </svg>
+          <!-- Card 3 -->
+          <div class="flip-card h-64 sm:h-72" tabindex="0" role="button" aria-label="Flip card: Our Firsts">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front bg-white/90 border border-champagne/35 shadow-[0_14px_32px_-18px_rgba(158,78,90,0.22)] flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs tracking-[0.2em] uppercase text-champagne mb-4">03</span>
+                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-rose mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink">Our Firsts</h3>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-rose/80">Tap to open</span>
               </div>
-              <div class="moment-front-body">
-                <div class="moment-time">03 · New Hours</div>
-                <h3 class="moment-heading">A Walk Into Today</h3>
-                <span class="moment-hint">Tap to read note →</span>
+              <!-- Back -->
+              <div class="flip-card-back bg-gradient-to-br from-deepRose to-rose text-ivory shadow-lg flex flex-col items-center justify-center p-7 text-center">
+                <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                  <!-- EDIT HERE -->
+                  “From our very first conversation to our first laugh together—I still remember the exact moment I knew you were the one.”
+                </p>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-ivory/75">Card 03</span>
               </div>
-            </div>
-            <div class="moment-face moment-back">
-              <div class="moment-time">03 · New Hours</div>
-              <div class="moment-back-rule"></div>
-              <p class="moment-back-quote">
-                “Wherever today takes you, take your time and smile at the little things. No matter how busy the hours get, I'm always cheering for you and walking right beside you.”
-              </p>
-              <div class="moment-back-rule"></div>
-              <span class="moment-back-return">Tap to flip back ↺</span>
             </div>
           </div>
-        </article>
+
+          <!-- Card 4 -->
+          <div class="flip-card h-64 sm:h-72" tabindex="0" role="button" aria-label="Flip card: My Favourite Thing">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front bg-white/90 border border-champagne/35 shadow-[0_14px_32px_-18px_rgba(158,78,90,0.22)] flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs tracking-[0.2em] uppercase text-champagne mb-4">04</span>
+                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-champagne mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink">My Favourite Thing</h3>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-rose/80">Tap to open</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back bg-gradient-to-br from-[#C8A97E] to-[#A88659] text-ivory shadow-lg flex flex-col items-center justify-center p-7 text-center">
+                <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                  <!-- EDIT HERE -->
+                  “The way your eyes light up whenever you talk about the little things you love. Watching you be happy is my favorite feeling.”
+                </p>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-ivory/80">Card 04</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flip-card h-64 sm:h-72" tabindex="0" role="button" aria-label="Flip card: What I Can't Wait For">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front bg-white/90 border border-champagne/35 shadow-[0_14px_32px_-18px_rgba(158,78,90,0.22)] flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs tracking-[0.2em] uppercase text-champagne mb-4">05</span>
+                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-rose mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink">What I Can't Wait For</h3>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-rose/80">Tap to open</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back bg-gradient-to-br from-deepRose to-rose text-ivory shadow-lg flex flex-col items-center justify-center p-7 text-center">
+                <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                  <!-- EDIT HERE -->
+                  “Lazy Sunday mornings, late-night chai talks, traveling the world hand in hand, and calling you ‘my wife’ every single day.”
+                </p>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-ivory/75">Card 05</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flip-card h-64 sm:h-72" tabindex="0" role="button" aria-label="Flip card: Forever Note">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front bg-white/90 border border-champagne/35 shadow-[0_14px_32px_-18px_rgba(158,78,90,0.22)] flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs tracking-[0.2em] uppercase text-champagne mb-4">06</span>
+                <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-champagne mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink">Forever Note</h3>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-rose/80">Tap to open</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back bg-gradient-to-br from-[#C8A97E] to-[#A88659] text-ivory shadow-lg flex flex-col items-center justify-center p-7 text-center">
+                <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                  <!-- EDIT HERE -->
+                  “In every lifetime, in every version of this world, I would still find you and still choose you—today, on Feb 15, and always.”
+                </p>
+                <span class="mt-4 text-[11px] uppercase tracking-widest text-ivory/80">Card 06</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
-    <!-- 3. TACTILE WAX-SEAL ENVELOPE ("A MORNING NOTE FOR YOU") -->
-    <section class="letter-section" id="letter">
-      <span class="section-kicker reveal">A Morning Note For You</span>
-      <h2 class="section-title reveal">Break the Seal</h2>
-      <p class="section-desc reveal" style="justify-self:center; margin-top:12px;">
-        A soft little letter folded just for the start of your day.
+    <div class="gold-divider max-w-2xl mx-auto my-2"></div>
+
+    <!-- ==================== ROAD TO FEB 15 MILESTONES ==================== -->
+    <section class="px-5 py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center mb-12">
+          <p class="uppercase tracking-[0.24em] text-[11px] sm:text-xs text-champagne font-medium mb-3">
+            The Countdown Journey
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink font-medium">
+            Road to Feb 15
+          </h2>
+        </div>
+
+        <!-- Horizontal strip on desktop, stacked vertical timeline on mobile -->
+        <div class="relative">
+          <!-- Connector line (desktop) -->
+          <div class="hidden md:block absolute top-7 left-10 right-10 h-[1px] bg-gradient-to-r from-champagne/20 via-champagne to-rose/60"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-5">
+            <!-- Milestone 1 -->
+            <div class="relative flex md:flex-col items-start md:items-center gap-4 md:text-center bg-white/75 md:bg-transparent p-5 md:p-0 rounded-2xl border border-champagne/25 md:border-none">
+              <div class="relative z-10 w-14 h-14 shrink-0 rounded-full bg-deepRose text-ivory flex items-center justify-center font-serif text-sm shadow-md">
+                54d
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-champagne font-medium">Dec 23, 2026</p>
+                <h3 class="font-serif text-lg text-ink mt-1">We Are Here</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed">54 sweet days left &amp; my heart is already racing.</p>
+              </div>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="relative flex md:flex-col items-start md:items-center gap-4 md:text-center bg-white/75 md:bg-transparent p-5 md:p-0 rounded-2xl border border-champagne/25 md:border-none">
+              <div class="relative z-10 w-14 h-14 shrink-0 rounded-full bg-white border-2 border-champagne text-champagne flex items-center justify-center font-serif text-sm shadow-sm">
+                30d
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-champagne font-medium">Jan 16, 2027</p>
+                <h3 class="font-serif text-lg text-ink mt-1">One Month To Go</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed">Final fittings, happy butterflies &amp; wedding playlists.</p>
+              </div>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="relative flex md:flex-col items-start md:items-center gap-4 md:text-center bg-white/75 md:bg-transparent p-5 md:p-0 rounded-2xl border border-champagne/25 md:border-none">
+              <div class="relative z-10 w-14 h-14 shrink-0 rounded-full bg-white border-2 border-blush text-rose flex items-center justify-center font-serif text-sm shadow-sm">
+                7d
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-champagne font-medium">Feb 8, 2027</p>
+                <h3 class="font-serif text-lg text-ink mt-1">Wedding Week</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed">Celebrations begin, surrounded by love &amp; family.</p>
+              </div>
+            </div>
+
+            <!-- Milestone 4 -->
+            <div class="relative flex md:flex-col items-start md:items-center gap-4 md:text-center bg-white/75 md:bg-transparent p-5 md:p-0 rounded-2xl border border-champagne/25 md:border-none">
+              <div class="relative z-10 w-14 h-14 shrink-0 rounded-full bg-gradient-to-br from-rose to-deepRose text-ivory flex items-center justify-center text-lg shadow-md">
+                ❤
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-rose font-medium">Feb 15, 2027</p>
+                <h3 class="font-serif text-lg text-deepRose mt-1">Our Forever Begins</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed">The day I finally get to call you my wife.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="px-5 pt-8 pb-14 text-center">
+      <div class="gold-divider max-w-md mx-auto mb-8"></div>
+      <p class="font-serif italic text-base sm:text-lg text-deepRose">
+        Counting down every heartbeat until February 15, 2027
       </p>
+      <p class="text-xs text-muted mt-2 tracking-wide">
+        Made with endless love for my bride-to-be
+      </p>
+    </footer>
 
-      <div class="envelope-stage reveal" id="envelope-stage">
-        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open wax-seal envelope">
-          <div class="envelope-flap"></div>
-          <div class="wax-seal" aria-hidden="true">♡</div>
-          <span class="envelope-label">Tap the wax seal to open</span>
-        </div>
+  </div>
 
-        <article class="letter-paper" id="letter-paper" aria-live="polite">
-          <div class="letter-salutation">Good morning, my love,</div>
-          <p>
-            Every sunrise feels a little kinder because I get to share the same day with you. Even before I check the time or start my plans, you're the warmth that wakes up my heart.
-          </p>
-          <p>
-            I hope you carry a gentle smile today — through every little task, every quiet pause, and every bright surprise waiting around the corner. Don't forget how effortlessly wonderful you are.
-          </p>
-          <p>
-            Take a deep breath, sip something warm, and step into today knowing you are loved more than words on a page could ever hold.
-          </p>
-          <div class="letter-sign">
-            <strong>Always yours ❤️</strong>
-            <button class="reseal-btn" id="reseal-btn" type="button">Close &amp; Reseal</button>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Our Little Universe · Morning Edition · Made With Warmth
-  </footer>
-
+  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     (function () {
-      "use strict";
+      // 1. Live Countdown Timer to February 15, 2027 (local time midnight)
+      const targetDate = new Date('February 15, 2027 00:00:00').getTime();
 
-      /* ---------------------------------------------------------------
-         1. SMOOTH SCROLL REVEALS
-         --------------------------------------------------------------- */
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-            }
-          });
-        },
-        { threshold: 0.14 }
-      );
-      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+      const elStatus = document.getElementById('cd-status');
 
-      /* ---------------------------------------------------------------
-         2. INTERACTIVE "3 MORNING MOMENTS" FLIP CARDS
-         --------------------------------------------------------------- */
-      document.querySelectorAll(".moment-card").forEach((card) => {
-        const toggle = () => card.classList.toggle("flipped");
-        card.addEventListener("click", toggle);
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+      function pad(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          elStatus.textContent = 'Today is the day! Happy Wedding Day, my love! ❤';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        elDays.textContent = pad(days);
+        elHours.textContent = pad(hours);
+        elMinutes.textContent = pad(minutes);
+        elSeconds.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 2. Interactive 3D Flip Cards (Tap / Click & Keyboard support)
+      const cards = document.querySelectorAll('.flip-card');
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            toggle();
+            card.classList.toggle('is-flipped');
           }
         });
       });
 
-      /* ---------------------------------------------------------------
-         3. TACTILE WAX-SEAL ENVELOPE OPEN / RESEAL
-         --------------------------------------------------------------- */
-      const envelopeStage = document.getElementById("envelope-stage");
-      const envelope = document.getElementById("envelope");
-      const resealBtn = document.getElementById("reseal-btn");
-
-      const openEnvelope = () => envelopeStage.classList.add("opened");
-      envelope.addEventListener("click", openEnvelope);
-      envelope.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openEnvelope();
-        }
-      });
-      resealBtn.addEventListener("click", () => envelopeStage.classList.remove("opened"));
-
-      /* ---------------------------------------------------------------
-         4. CANVAS ANIMATION: GOLDEN DUST MOTES, SUNBEAMS & PETALS
-         --------------------------------------------------------------- */
-      const canvas = document.getElementById("morning-canvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, dpr = 1;
-      const motes = [];
-      const petals = [];
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        canvas.style.width = w + "px";
-        canvas.style.height = h + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function initParticles() {
-        motes.length = 0;
-        petals.length = 0;
-
-        const moteCount = Math.min(54, Math.floor((w * h) / 22000));
-        for (let i = 0; i < moteCount; i++) {
-          motes.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 1 + Math.random() * 2.4,
-            vx: (Math.random() - 0.5) * 0.2,
-            vy: -0.14 - Math.random() * 0.24,
-            phase: Math.random() * Math.PI * 2,
-            alpha: 0.22 + Math.random() * 0.42
-          });
-        }
-
-        const petalCount = w < 640 ? 9 : 16;
-        for (let i = 0; i < petalCount; i++) {
-          petals.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 4 + Math.random() * 5,
-            vx: 0.16 + Math.random() * 0.3,
-            vy: 0.28 + Math.random() * 0.4,
-            rot: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.018,
-            sway: Math.random() * Math.PI * 2,
-            alpha: 0.18 + Math.random() * 0.28
-          });
-        }
-      }
-
-      function render(now) {
-        ctx.clearRect(0, 0, w, h);
-
-        // Soft drifting diagonal sunbeam
-        const beamX = w * 0.18 + Math.sin(now * 0.00018) * (w * 0.06);
-        const beam = ctx.createLinearGradient(beamX, 0, beamX + w * 0.35, h * 0.85);
-        beam.addColorStop(0, "rgba(255, 240, 210, 0.24)");
-        beam.addColorStop(0.55, "rgba(247, 217, 196, 0.08)");
-        beam.addColorStop(1, "rgba(255, 240, 210, 0)");
-        ctx.fillStyle = beam;
-        ctx.beginPath();
-        ctx.moveTo(beamX, 0);
-        ctx.lineTo(beamX + w * 0.24, 0);
-        ctx.lineTo(beamX + w * 0.58, h);
-        ctx.lineTo(beamX + w * 0.18, h);
-        ctx.closePath();
-        ctx.fill();
-
-        // Warm golden dust motes
-        for (const m of motes) {
-          m.phase += 0.016;
-          m.x += m.vx + Math.sin(m.phase) * 0.18;
-          m.y += m.vy;
-          if (m.y < -16) { m.y = h + 16; m.x = Math.random() * w; }
-          if (m.x < -16) m.x = w + 16;
-          if (m.x > w + 16) m.x = -16;
-
-          const twinkle = 0.55 + 0.45 * Math.sin(m.phase * 1.4);
-          ctx.fillStyle = `rgba(201, 157, 102, ${m.alpha * twinkle})`;
-          ctx.beginPath();
-          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Drifting morning petals
-        for (const p of petals) {
-          p.sway += 0.015;
-          p.x += p.vx + Math.sin(p.sway) * 0.32;
-          p.y += p.vy;
-          p.rot += p.vRot;
-          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-          if (p.x > w + 20) p.x = -20;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = `rgba(212, 140, 148, ${p.alpha})`;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        requestAnimationFrame(render);
-      }
-
-      window.addEventListener("resize", () => {
-        resize();
-        initParticles();
-      });
-      resize();
-      initParticles();
-      requestAnimationFrame(render);
-
-      /* ---------------------------------------------------------------
-         5. OPTIONAL WEB AUDIO API MORNING HARP / MUSIC-BOX ARPEGGIO
-         --------------------------------------------------------------- */
-      const soundBtn = document.getElementById("sound-btn");
-      const soundLabel = document.getElementById("sound-label");
-      let audioCtx = null, masterGain = null, timer = null, playing = false, noteIdx = 0;
-
-      // Bright, warm G-major / Cmaj7 morning harp arpeggio
-      const melody = [
-        261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63,
-        293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 293.66, 329.63,
-        329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 329.63, 293.66
+      // 3. Subtle Floating Petals & Hearts Background
+      const container = document.getElementById('petals-container');
+      const totalItems = 18;
+      const shapes = [
+        // Blush petal SVG
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(232,180,188,0.55)"><path d="M12 2C7 5 4 10 6 16c2 6 8 6 12 0 2-6-1-11-6-14z"/></svg>',
+        // Soft champagne heart SVG
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(200,169,126,0.45)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+        // Rose heart SVG
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(201,123,132,0.4)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
       ];
 
-      function initAudio() {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.4;
-        masterGain.connect(audioCtx.destination);
+      for (let i = 0; i < totalItems; i++) {
+        const item = document.createElement('div');
+        item.className = 'floating-item';
+        item.innerHTML = shapes[i % shapes.length];
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.animationDuration = 12 + Math.random() * 14 + 's';
+        item.style.animationDelay = -Math.random() * 20 + 's';
+        item.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        container.appendChild(item);
       }
 
-      function playHarp(freq) {
-        if (!audioCtx || audioCtx.state !== "running") return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const env = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.exponentialRampToValueAtTime(0.055, now + 0.03);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-        osc.connect(env);
-        env.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 2.3);
-      }
-
-      soundBtn.addEventListener("click", () => {
-        if (!audioCtx) initAudio();
-        if (!audioCtx) return;
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        if (playing) {
-          clearInterval(timer);
-          playing = false;
-          soundBtn.classList.remove("playing");
-          soundLabel.textContent = "Sound";
-          return;
-        }
-        playing = true;
-        soundBtn.classList.add("playing");
-        soundLabel.textContent = "Playing";
-        playHarp(melody[noteIdx++ % melody.length]);
-        timer = setInterval(() => playHarp(melody[noteIdx++ % melody.length]), 600);
-      });
+      // 4. Subtle Fade-In Reveal on Scroll
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      reveals.forEach((el) => observer.observe(el));
     })();
   </script>
 </body>
